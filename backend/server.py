@@ -990,10 +990,19 @@ async def get_admin_stats(admin = Depends(get_current_admin)):
     total_requests = await db.software_requests.count_documents({})
     pending_requests = await db.software_requests.count_documents({"status": "pending"})
     
+    # APK stats
+    total_apks = await db.apks.count_documents({})
+    total_app_categories = await db.app_categories.count_documents({})
+    
     # Calculate total downloads
     pipeline = [{"$group": {"_id": None, "total": {"$sum": "$downloads"}}}]
     result = await db.software.aggregate(pipeline).to_list(1)
     total_downloads = result[0]['total'] if result else 0
+    
+    # Calculate total APK downloads
+    apk_pipeline = [{"$group": {"_id": None, "total": {"$sum": "$downloads"}}}]
+    apk_result = await db.apks.aggregate(apk_pipeline).to_list(1)
+    total_apk_downloads = apk_result[0]['total'] if apk_result else 0
     
     return StatsResponse(
         total_software=total_software,
@@ -1004,7 +1013,10 @@ async def get_admin_stats(admin = Depends(get_current_admin)):
         total_ads=total_ads,
         active_ads=active_ads,
         total_requests=total_requests,
-        pending_requests=pending_requests
+        pending_requests=pending_requests,
+        total_apks=total_apks,
+        total_apk_downloads=total_apk_downloads,
+        total_app_categories=total_app_categories
     )
 
 # ============ Software Routes ============
