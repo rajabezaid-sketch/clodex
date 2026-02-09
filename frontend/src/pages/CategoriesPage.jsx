@@ -81,10 +81,10 @@ export default function CategoriesPage() {
           {/* Header */}
           <div className="text-center mb-12">
             <h1 className="text-4xl md:text-5xl font-bold text-[var(--text-primary)] mb-4">
-              Software Categories
+              Browse Categories
             </h1>
             <p className="text-lg text-[var(--text-secondary)] max-w-2xl mx-auto">
-              Browse our software collection by category. Find the perfect tools for your needs.
+              Explore our complete collection of software and apps by category
             </p>
           </div>
 
@@ -95,29 +95,37 @@ export default function CategoriesPage() {
             </div>
           ) : (
             <>
-              {/* Categories Grid */}
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                {categories.map((category, index) => {
-                  const Icon = getCategoryIcon(category.icon);
-                  const colorClass = getCategoryColor(category.name);
-                  
-                  return (
-                    <motion.div
-                      key={category.id || category.slug}
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.3, delay: index * 0.05 }}
-                    >
-                      <Link 
-                        to={`/category/${category.slug}`}
-                        className="group block"
-                        data-testid={`category-${category.slug}`}
+              {/* Software Categories */}
+              <div className="mb-12">
+                <div className="flex items-center gap-3 mb-6">
+                  <Monitor className="w-6 h-6 text-[var(--primary)]" />
+                  <h2 className="text-2xl font-bold text-[var(--text-primary)]">Software Categories</h2>
+                  <span className="text-sm text-[var(--text-secondary)]">({categories.length})</span>
+                </div>
+
+                {/* Software Categories Grid */}
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                  {categories.map((category, index) => {
+                    const Icon = getCategoryIcon(category.icon);
+                    const colorClass = getCategoryColor(category.name);
+                    
+                    return (
+                      <motion.div
+                        key={category.id || category.slug}
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.3, delay: index * 0.05 }}
                       >
-                        <div className="relative p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border-color)] hover:border-[var(--primary)]/50 transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
-                          {/* Gradient Background */}
-                          <div className={`absolute inset-0 bg-gradient-to-br ${colorClass} opacity-0 group-hover:opacity-5 rounded-2xl transition-opacity duration-300`} />
-                          
-                          {/* Icon */}
+                        <Link 
+                          to={`/category/${category.slug}`}
+                          className="group block"
+                          data-testid={`category-${category.slug}`}
+                        >
+                          <div className="relative p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border-color)] hover:border-[var(--primary)]/50 transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+                            {/* Gradient Background */}
+                            <div className={`absolute inset-0 bg-gradient-to-br ${colorClass} opacity-0 group-hover:opacity-5 rounded-2xl transition-opacity duration-300`} />
+                            
+                            {/* Icon */}
                           <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${colorClass} flex items-center justify-center mb-4 shadow-lg`}>
                             <Icon className="w-7 h-7 text-white" />
                           </div>
