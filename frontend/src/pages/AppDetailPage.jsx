@@ -181,7 +181,7 @@ export default function AppDetailPage() {
   return (
     <div className="min-h-screen bg-[var(--background)]">
       <Helmet>
-        <title>{app.name} - تحميل APK | Clodex</title>
+        <title>{app.name} - Download APK | Clodex</title>
         <meta name="description" content={app.description} />
       </Helmet>
 
