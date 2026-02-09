@@ -36,7 +36,8 @@ export default function HomePage() {
   const [categories, setCategories] = useState([]);
   const [appCategories, setAppCategories] = useState([]);
   const [featuredSoftware, setFeaturedSoftware] = useState([]);
-  const [latestSoftware, setLatestSoftware] = useState([]);
+  const [featuredApps, setFeaturedApps] = useState([]);
+  const [latestItems, setLatestItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [stats, setStats] = useState({ software: 0, downloads: 0, categories: 0 });
 
@@ -59,12 +60,25 @@ export default function HomePage() {
       setCategories(categoriesData);
       setAppCategories(appCategoriesData);
       
-      // Filter featured and latest
-      const featured = allSoftware.filter(s => s.featured).slice(0, 4);
-      const latest = allSoftware.slice(0, 6);
+      // Filter featured software and apps
+      const featuredSoft = allSoftware.filter(s => s.featured).slice(0, 4);
+      const featuredAppsData = allApps.filter(a => a.featured).slice(0, 4);
       
-      setFeaturedSoftware(featured);
-      setLatestSoftware(latest);
+      setFeaturedSoftware(featuredSoft);
+      setFeaturedApps(featuredAppsData);
+      
+      // Combine and sort latest items (software + apps)
+      const allItems = [
+        ...allSoftware.map(s => ({ ...s, type: 'software' })),
+        ...allApps.map(a => ({ ...a, type: 'app' }))
+      ];
+      
+      // Sort by created_at and take latest 8
+      const sortedLatest = allItems
+        .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
+        .slice(0, 8);
+      
+      setLatestItems(sortedLatest);
       
       // Calculate combined stats (Software + Apps)
       const softwareDownloads = allSoftware.reduce((acc, s) => acc + (s.downloads || 0), 0);
