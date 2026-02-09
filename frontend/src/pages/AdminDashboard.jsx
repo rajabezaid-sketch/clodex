@@ -1214,10 +1214,11 @@ export default function AdminDashboard() {
   ];
 
   const statsCards = [
-    { icon: Package, label: 'Total Software', value: stats.total_software, color: '#3B82F6' },
-    { icon: Download, label: 'Total Downloads', value: stats.total_downloads?.toLocaleString(), color: '#10B981' },
-    { icon: FolderOpen, label: 'Categories', value: stats.total_categories, color: '#F59E0B' },
-    { icon: MessageSquare, label: 'Pending Comments', value: stats.pending_comments, color: '#8B5CF6' },
+    { icon: Package, label: 'Windows Software', value: stats.total_software, color: '#3B82F6' },
+    { icon: Smartphone, label: 'Android Apps', value: stats.total_apks, color: '#10B981' },
+    { icon: Download, label: 'Total Downloads', value: (stats.total_downloads + stats.total_apk_downloads)?.toLocaleString(), color: '#8B5CF6' },
+    { icon: FolderOpen, label: 'All Categories', value: stats.total_categories + stats.total_app_categories, color: '#F59E0B' },
+    { icon: MessageSquare, label: 'Pending Comments', value: stats.pending_comments, color: '#EF4444' },
   ];
 
   const adPositions = [
