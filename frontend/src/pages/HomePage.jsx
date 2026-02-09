@@ -250,13 +250,19 @@ export default function HomePage() {
             {/* Popular Searches */}
             <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
               <span className="text-sm text-[var(--text-muted)]">Popular:</span>
-              {['IDM', 'WinRAR', 'Chrome', 'VLC', 'Photoshop'].map((term) => (
+              {[
+                { name: 'IDM', link: '/software?search=IDM' },
+                { name: 'WinRAR', link: '/software?search=WinRAR' },
+                { name: 'WhatsApp', link: '/apps?search=WhatsApp' },
+                { name: 'Photoshop', link: '/software?search=Photoshop' },
+                { name: 'Instagram', link: '/apps?search=Instagram' }
+              ].map((term) => (
                 <Link
-                  key={term}
-                  to={`/software?search=${term}`}
+                  key={term.name}
+                  to={term.link}
                   className="px-3 py-1.5 text-sm bg-[var(--surface-highlight)] hover:bg-[var(--primary)]/10 rounded-lg text-[var(--text-secondary)] hover:text-[var(--primary)] transition-colors border border-[var(--border-color)]"
                 >
-                  {term}
+                  {term.name}
                 </Link>
               ))}
             </div>
