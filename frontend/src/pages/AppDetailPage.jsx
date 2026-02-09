@@ -300,9 +300,9 @@ export default function AppDetailPage() {
                           : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                       }`}
                     >
-                      {tab === 'overview' && 'نظرة عامة'}
-                      {tab === 'info' && 'معلومات التطبيق'}
-                      {tab === 'permissions' && 'الصلاحيات'}
+                      {tab === 'overview' && 'Overview'}
+                      {tab === 'info' && 'App Info'}
+                      {tab === 'permissions' && 'Permissions'}
                     </button>
                   ))}
                 </div>
