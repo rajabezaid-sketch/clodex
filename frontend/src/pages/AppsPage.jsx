@@ -88,7 +88,7 @@ export default function AppsPage() {
     <div className="min-h-screen bg-[var(--background)]">
       <Helmet>
         <title>{currentCategory ? `${currentCategory.name} - Android Apps` : 'Android Apps'} | Clodex</title>
-        <meta name="description" content="تحميل تطبيقات أندرويد APK مجاناً" />
+        <meta name="description" content="Download Android Apps APK for free" />
       </Helmet>
 
       <Navbar />
