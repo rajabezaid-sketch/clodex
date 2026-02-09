@@ -39,6 +39,7 @@ export default function HomePage() {
   const [featuredSoftware, setFeaturedSoftware] = useState([]);
   const [featuredApps, setFeaturedApps] = useState([]);
   const [latestItems, setLatestItems] = useState([]);
+  const [appsByCategory, setAppsByCategory] = useState({});
   const [loading, setLoading] = useState(true);
   const [stats, setStats] = useState({ software: 0, downloads: 0, categories: 0 });
 
@@ -60,6 +61,15 @@ export default function HomePage() {
       
       setCategories(categoriesData);
       setAppCategories(appCategoriesData);
+      
+      // Group apps by category
+      const appsGrouped = {};
+      appCategoriesData.forEach(cat => {
+        appsGrouped[cat.slug] = allApps
+          .filter(app => app.category === cat.slug)
+          .slice(0, 16); // Limit to 16 apps per category
+      });
+      setAppsByCategory(appsGrouped);
       
       // Filter featured software and apps
       const featuredSoft = allSoftware.filter(s => s.featured).slice(0, 4);
