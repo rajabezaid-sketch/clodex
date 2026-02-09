@@ -522,6 +522,95 @@ class SoftwareRequestResponse(BaseModel):
     created_at: str
     notes: str = ""
 
+# ============ APK/Android App Models ============
+
+class APKCreate(BaseModel):
+    name: str
+    slug: str
+    description: str
+    long_description: Optional[str] = ""
+    category: str
+    category_name: str
+    package_name: str
+    version: str
+    version_code: Optional[str] = ""
+    size: str
+    image: Optional[str] = ""
+    gallery: Optional[List[str]] = []
+    download_links: List[DownloadLink] = []
+    developer: Optional[str] = ""
+    min_android: Optional[str] = "5.0"
+    permissions: Optional[List[str]] = []
+    whats_new: Optional[str] = ""
+    file_name: Optional[str] = ""
+    tags: Optional[List[str]] = []
+    featured: Optional[bool] = False
+
+class APKUpdate(BaseModel):
+    name: Optional[str] = None
+    slug: Optional[str] = None
+    description: Optional[str] = None
+    long_description: Optional[str] = None
+    category: Optional[str] = None
+    category_name: Optional[str] = None
+    package_name: Optional[str] = None
+    version: Optional[str] = None
+    version_code: Optional[str] = None
+    size: Optional[str] = None
+    image: Optional[str] = None
+    gallery: Optional[List[str]] = None
+    download_links: Optional[List[DownloadLink]] = None
+    developer: Optional[str] = None
+    min_android: Optional[str] = None
+    permissions: Optional[List[str]] = None
+    whats_new: Optional[str] = None
+    file_name: Optional[str] = None
+    tags: Optional[List[str]] = None
+    featured: Optional[bool] = None
+
+class APKResponse(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    id: str
+    name: str
+    slug: str
+    description: str
+    long_description: str = ""
+    category: str
+    category_name: str
+    package_name: str
+    version: str
+    version_code: str = ""
+    size: str
+    image: str = ""
+    gallery: List[str] = []
+    download_links: List[dict] = []
+    developer: str = ""
+    min_android: str = "5.0"
+    permissions: List[str] = []
+    whats_new: str = ""
+    downloads: int = 0
+    file_name: str = ""
+    tags: List[str] = []
+    featured: bool = False
+    average_rating: float = 0.0
+    rating_count: int = 0
+    created_at: str
+    updated_at: Optional[str] = None
+    version_history: List[dict] = []
+
+class AppCategoryCreate(BaseModel):
+    name: str
+    slug: str
+    icon: str
+
+class AppCategoryResponse(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    id: str
+    name: str
+    slug: str
+    icon: str
+    count: int = 0
+
 # ============ Helper Functions ============
 
 def hash_password(password: str) -> str:
