@@ -111,12 +111,18 @@ export default function SoftwareListPage() {
           {/* Header */}
           <div className="mb-8">
             <h1 className="text-3xl font-bold text-[var(--text-primary)] mb-2">
-              {currentCategory ? currentCategory.name : 'All Software'}
+              {isTopDownloads 
+                ? 'Top Downloads' 
+                : currentCategory 
+                  ? currentCategory.name 
+                  : 'All Software'}
             </h1>
             <p className="text-[var(--text-secondary)]">
-              {currentCategory 
-                ? `Browse ${currentCategory.name} software` 
-                : 'Browse our complete library of software'}
+              {isTopDownloads 
+                ? 'Most downloaded software and apps' 
+                : currentCategory 
+                  ? `Browse ${currentCategory.name} software` 
+                  : 'Browse our complete library of software'}
             </p>
           </div>
 
