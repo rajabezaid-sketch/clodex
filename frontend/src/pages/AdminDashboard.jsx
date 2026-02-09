@@ -1706,6 +1706,87 @@ export default function AdminDashboard() {
             </motion.div>
           )}
 
+          {/* Android Apps Section */}
+          {activeSection === 'apps' && (
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+              <div className="flex items-center justify-between mb-6">
+                <div>
+                  <h1 className="text-2xl font-bold text-[var(--text-primary)]">Android Apps Management</h1>
+                  <p className="text-[var(--text-secondary)]">Manage your Android applications</p>
+                </div>
+                <div className="flex gap-2">
+                  {canCreate('software') && (
+                    <Button onClick={() => window.open('/apps', '_blank')}>
+                      <Eye className="w-4 h-4 mr-2" />
+                      View Apps Page
+                    </Button>
+                  )}
+                  <Button variant="outline" onClick={fetchAllData}>
+                    <RefreshCw className="w-4 h-4 mr-2" />
+                    Refresh
+                  </Button>
+                </div>
+              </div>
+
+              <div className="p-6 rounded-xl bg-[var(--surface)] border border-green-500/20">
+                <div className="text-center py-12">
+                  <Smartphone className="w-16 h-16 text-green-500 mx-auto mb-4 opacity-50" />
+                  <h3 className="text-xl font-bold text-[var(--text-primary)] mb-2">Android Apps Management</h3>
+                  <p className="text-[var(--text-secondary)] mb-6 max-w-md mx-auto">
+                    Manage Android applications through the API or add app management interface here.
+                  </p>
+                  
+                  <div className="grid md:grid-cols-2 gap-4 max-w-2xl mx-auto text-left">
+                    <div className="p-4 rounded-lg bg-[var(--background)] border border-green-500/20">
+                      <h4 className="font-bold text-[var(--text-primary)] mb-2">📝 To Add an App:</h4>
+                      <ul className="text-sm text-[var(--text-secondary)] space-y-1">
+                        <li>• Use POST /api/admin/apks</li>
+                        <li>• Include: name, slug, package_name</li>
+                        <li>• Set category and version</li>
+                        <li>• Add download links</li>
+                      </ul>
+                    </div>
+                    
+                    <div className="p-4 rounded-lg bg-[var(--background)] border border-green-500/20">
+                      <h4 className="font-bold text-[var(--text-primary)] mb-2">🏷️ App Categories:</h4>
+                      <ul className="text-sm text-[var(--text-secondary)] space-y-1">
+                        <li>• Games 🎮</li>
+                        <li>• Social 💬</li>
+                        <li>• Tools 🔧</li>
+                        <li>• Entertainment 🎬</li>
+                        <li>• And 6 more categories...</li>
+                      </ul>
+                    </div>
+                  </div>
+                  
+                  <div className="mt-6 p-4 rounded-lg bg-blue-500/10 border border-blue-500/20 max-w-2xl mx-auto">
+                    <div className="flex items-start gap-3">
+                      <div className="text-blue-500 mt-0.5">ℹ️</div>
+                      <div className="text-left text-sm">
+                        <p className="font-medium text-[var(--text-primary)] mb-1">Backend API is Ready</p>
+                        <p className="text-[var(--text-secondary)]">
+                          All Android app management APIs are functional. You can add, edit, and delete apps through the API endpoints. 
+                          A full UI interface can be added here similar to the Software section.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="mt-6 flex gap-3 justify-center">
+                    <Button onClick={() => window.open('/apps', '_blank')} variant="outline">
+                      <ExternalLink className="w-4 h-4 mr-2" />
+                      View Apps Page
+                    </Button>
+                    <Button onClick={() => window.open('/apps/category/games', '_blank')} className="bg-green-500 hover:bg-green-600">
+                      <Smartphone className="w-4 h-4 mr-2" />
+                      Browse Categories
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          )}
+
           {/* Updates Section */}
           {activeSection === 'updates' && (
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
