@@ -276,7 +276,7 @@ export default function HomePage() {
                 transition={{ delay: 0.3 }}
               >
                 <p className="text-4xl lg:text-5xl font-black bg-gradient-to-r from-[var(--primary)] to-[var(--accent)] bg-clip-text text-transparent">{formatNumber(stats.software)}+</p>
-                <p className="text-sm text-[var(--text-muted)] font-medium mt-1">Software Apps</p>
+                <p className="text-sm text-[var(--text-muted)] font-medium mt-1">Software & Apps</p>
               </motion.div>
               <div className="hidden sm:block w-px h-16 bg-gradient-to-b from-transparent via-[var(--border-color)] to-transparent" />
               <motion.div 
