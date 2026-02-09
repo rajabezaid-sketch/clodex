@@ -12,7 +12,8 @@ import {
   Download,
   Loader2,
   FolderOpen,
-  ArrowRight
+  ArrowRight,
+  Smartphone
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
@@ -27,6 +28,7 @@ const defaultIcon = FolderOpen;
 
 export default function CategoriesPage() {
   const [categories, setCategories] = useState([]);
+  const [appCategories, setAppCategories] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -36,8 +38,12 @@ export default function CategoriesPage() {
   const fetchCategories = async () => {
     try {
       setLoading(true);
-      const data = await publicAPI.getCategories();
-      setCategories(data);
+      const [softwareCategories, appsCategories] = await Promise.all([
+        publicAPI.getCategories().catch(() => []),
+        publicAPI.getAppCategories().catch(() => [])
+      ]);
+      setCategories(softwareCategories);
+      setAppCategories(appsCategories);
     } catch (error) {
       console.error('Error fetching categories:', error);
     } finally {
