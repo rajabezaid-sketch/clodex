@@ -15,6 +15,7 @@ export default function Navbar() {
   const navLinks = [
     { name: 'Home', href: '/' },
     { name: 'All Software', href: '/software' },
+    { name: 'Android Apps', href: '/apps' },
     { name: 'Categories', href: '/categories' },
     { name: 'Request Program', href: '/request' },
     { name: 'Top Downloads', href: '/top-downloads' },
