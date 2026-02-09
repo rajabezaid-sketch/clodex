@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
-import { Link, useSearchParams, useParams } from 'react-router-dom';
+import { Link, useSearchParams, useParams, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Search, Download, Grid, List, X, Loader2 } from 'lucide-react';
+import { Search, Download, Grid, List, X, Loader2, Smartphone } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Badge } from '../components/ui/badge';
@@ -10,10 +10,12 @@ import Footer from '../components/Footer';
 import { publicAPI } from '../services/api';
 
 export default function SoftwareListPage() {
+  const location = useLocation();
   const [searchParams] = useSearchParams();
   const { slug: categorySlug } = useParams();
   const initialSearch = searchParams.get('search') || '';
   const categoryFromUrl = searchParams.get('category') || categorySlug || '';
+  const isTopDownloads = location.pathname === '/top-downloads';
   
   const [searchQuery, setSearchQuery] = useState(initialSearch);
   const [selectedCategory, setSelectedCategory] = useState(categoryFromUrl);
