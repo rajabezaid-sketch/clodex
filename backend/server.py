@@ -500,6 +500,9 @@ class StatsResponse(BaseModel):
     active_ads: int
     total_requests: int = 0
     pending_requests: int = 0
+    total_apks: int = 0
+    total_apk_downloads: int = 0
+    total_app_categories: int = 0
 
 # ============ Software Request Models ============
 
