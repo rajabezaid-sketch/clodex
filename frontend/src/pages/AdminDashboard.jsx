@@ -1402,11 +1402,16 @@ export default function AdminDashboard() {
               </div>
 
               {/* Quick Actions */}
-              <div className="grid md:grid-cols-3 gap-6">
+              <div className="grid md:grid-cols-4 gap-6">
                 <button onClick={() => { setActiveSection('software'); openSoftwareModal(); }} className="p-6 rounded-xl bg-[var(--surface)] border border-[var(--border-color)] hover:border-[var(--primary)]/50 transition-colors text-left">
                   <Plus className="w-8 h-8 text-[var(--primary)] mb-3" />
                   <h3 className="font-bold text-[var(--text-primary)]">Add Software</h3>
                   <p className="text-sm text-[var(--text-secondary)] mt-1">Add new software to the library</p>
+                </button>
+                <button onClick={() => setActiveSection('apps')} className="p-6 rounded-xl bg-[var(--surface)] border border-green-500/20 hover:border-green-500/50 transition-colors text-left">
+                  <Plus className="w-8 h-8 text-green-500 mb-3" />
+                  <h3 className="font-bold text-[var(--text-primary)]">Add Android App</h3>
+                  <p className="text-sm text-[var(--text-secondary)] mt-1">Add new APK to the library</p>
                 </button>
                 <button onClick={() => setActiveSection('comments')} className="p-6 rounded-xl bg-[var(--surface)] border border-[var(--border-color)] hover:border-[var(--primary)]/50 transition-colors text-left relative">
                   {pendingCount > 0 && (
