@@ -472,8 +472,8 @@ export default function AppDetailPage() {
               {/* Download Card */}
               <div className="card sticky top-24">
                 <div className="text-center mb-6">
-                  <div className="text-4xl font-bold text-primary mb-2">مجاني</div>
-                  <p className="text-[var(--text-secondary)] text-sm">متاح للتحميل الآن</p>
+                  <div className="text-4xl font-bold text-primary mb-2">Free</div>
+                  <p className="text-[var(--text-secondary)] text-sm">Available for download now</p>
                 </div>
 
                 {app.download_links && app.download_links.length > 0 ? (
@@ -486,13 +486,13 @@ export default function AppDetailPage() {
                         size="lg"
                       >
                         <Download className="w-5 h-5 ml-2" />
-                        {link.name || `تحميل ${index + 1}`}
+                        {link.name || `Download ${index + 1}`}
                       </Button>
                     ))}
                   </div>
                 ) : (
                   <Button disabled className="w-full" size="lg">
-                    رابط التحميل غير متوفر
+                    Download link unavailable
                   </Button>
                 )}
 
@@ -500,8 +500,8 @@ export default function AppDetailPage() {
                   <div className="flex items-start gap-3">
                     <Info className="w-5 h-5 text-blue-500 mt-0.5 flex-shrink-0" />
                     <div className="text-sm text-[var(--text-secondary)]">
-                      <p className="font-medium text-[var(--text-primary)] mb-1">ملاحظة هامة</p>
-                      <p>تأكد من تفعيل "مصادر غير معروفة" في إعدادات Android لتثبيت التطبيق.</p>
+                      <p className="font-medium text-[var(--text-primary)] mb-1">Important Note</p>
+                      <p>Make sure to enable "Unknown Sources" in your Android settings to install the app.</p>
                     </div>
                   </div>
                 </div>
@@ -509,22 +509,22 @@ export default function AppDetailPage() {
 
               {/* Quick Info Card */}
               <div className="card">
-                <h3 className="font-bold text-[var(--text-primary)] mb-4">معلومات سريعة</h3>
+                <h3 className="font-bold text-[var(--text-primary)] mb-4">Quick Info</h3>
                 <div className="space-y-3 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-[var(--text-secondary)]">الإصدار</span>
+                    <span className="text-[var(--text-secondary)]">Version</span>
                     <span className="font-medium text-[var(--text-primary)]">{app.version}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[var(--text-secondary)]">الحجم</span>
+                    <span className="text-[var(--text-secondary)]">Size</span>
                     <span className="font-medium text-[var(--text-primary)]">{app.size}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[var(--text-secondary)]">Android المطلوب</span>
+                    <span className="text-[var(--text-secondary)]">Requires Android</span>
                     <span className="font-medium text-[var(--text-primary)]">{app.min_android}+</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[var(--text-secondary)]">التحميلات</span>
+                    <span className="text-[var(--text-secondary)]">Downloads</span>
                     <span className="font-medium text-[var(--text-primary)]">{formatDownloads(app.downloads)}</span>
                   </div>
                 </div>
