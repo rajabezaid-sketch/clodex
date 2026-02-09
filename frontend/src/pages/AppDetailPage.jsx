@@ -311,7 +311,7 @@ export default function AppDetailPage() {
                 {activeTab === 'overview' && (
                   <div className="space-y-4">
                     <div>
-                      <h3 className="text-lg font-bold text-[var(--text-primary)] mb-2">الوصف</h3>
+                      <h3 className="text-lg font-bold text-[var(--text-primary)] mb-2">Description</h3>
                       <p className="text-[var(--text-secondary)] leading-relaxed whitespace-pre-wrap">
                         {app.long_description || app.description}
                       </p>
@@ -319,7 +319,7 @@ export default function AppDetailPage() {
 
                     {app.whats_new && (
                       <div>
-                        <h3 className="text-lg font-bold text-[var(--text-primary)] mb-2">ما الجديد</h3>
+                        <h3 className="text-lg font-bold text-[var(--text-primary)] mb-2">What's New</h3>
                         <p className="text-[var(--text-secondary)] leading-relaxed whitespace-pre-wrap">
                           {app.whats_new}
                         </p>
@@ -331,7 +331,7 @@ export default function AppDetailPage() {
                 {/* Info Tab */}
                 {activeTab === 'info' && (
                   <div className="space-y-3">
-                    <InfoRow icon={<Package className="w-5 h-5" />} label="اسم الحزمة" value={app.package_name}>
+                    <InfoRow icon={<Package className="w-5 h-5" />} label="Package Name" value={app.package_name}>
                       <Button
                         size="sm"
                         variant="ghost"
@@ -341,10 +341,10 @@ export default function AppDetailPage() {
                         {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                       </Button>
                     </InfoRow>
-                    <InfoRow icon={<FileCode className="w-5 h-5" />} label="الإصدار" value={`${app.version} (${app.version_code || 'N/A'})`} />
-                    <InfoRow icon={<Smartphone className="w-5 h-5" />} label="Android المطلوب" value={`${app.min_android}+`} />
-                    <InfoRow icon={<Download className="w-5 h-5" />} label="حجم الملف" value={app.size} />
-                    <InfoRow icon={<Tag className="w-5 h-5" />} label="التصنيف" value={app.category_name} />
+                    <InfoRow icon={<FileCode className="w-5 h-5" />} label="Version" value={`${app.version} (${app.version_code || 'N/A'})`} />
+                    <InfoRow icon={<Smartphone className="w-5 h-5" />} label="Requires Android" value={`${app.min_android}+`} />
+                    <InfoRow icon={<Download className="w-5 h-5" />} label="File Size" value={app.size} />
+                    <InfoRow icon={<Tag className="w-5 h-5" />} label="Category" value={app.category_name} />
                   </div>
                 )}
 
@@ -362,7 +362,7 @@ export default function AppDetailPage() {
                       ))
                     ) : (
                       <p className="text-[var(--text-secondary)] text-center py-8">
-                        لا توجد صلاحيات محددة
+                        No permissions specified
                       </p>
                     )}
                   </div>
