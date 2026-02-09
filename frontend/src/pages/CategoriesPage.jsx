@@ -147,22 +147,76 @@ export default function CategoriesPage() {
                   );
                 })}
               </div>
+            </div>
 
-              {/* Empty State */}
-              {categories.length === 0 && (
-                <div className="text-center py-20">
-                  <FolderOpen className="w-16 h-16 text-[var(--text-muted)] mx-auto mb-4" />
-                  <h3 className="text-xl font-bold text-[var(--text-primary)] mb-2">No Categories Yet</h3>
-                  <p className="text-[var(--text-secondary)]">
-                    Categories will appear here once software is added.
-                  </p>
-                </div>
-              )}
+            {/* App Categories */}
+            <div className="mt-16">
+              <div className="flex items-center gap-3 mb-6">
+                <Smartphone className="w-6 h-6 text-green-500" />
+                <h2 className="text-2xl font-bold text-[var(--text-primary)]">Android App Categories</h2>
+                <span className="text-sm text-[var(--text-secondary)]">({appCategories.length})</span>
+              </div>
 
-              {/* Browse All Section */}
-              <div className="mt-12 text-center">
-                <div className="p-8 rounded-2xl bg-gradient-to-br from-[var(--primary)]/10 to-[var(--accent)]/10 border border-[var(--border-color)]">
-                  <h2 className="text-xl font-bold text-[var(--text-primary)] mb-3">
+              {/* App Categories Grid */}
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                {appCategories.map((category, index) => {
+                  return (
+                    <motion.div
+                      key={category.id || category.slug}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.3, delay: index * 0.05 }}
+                    >
+                      <Link 
+                        to={`/apps/category/${category.slug}`}
+                        className="group block"
+                      >
+                        <div className="relative p-6 rounded-2xl bg-[var(--surface)] border border-green-500/20 hover:border-green-500/50 transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+                          {/* Gradient Background */}
+                          <div className="absolute inset-0 bg-gradient-to-br from-green-500 to-blue-500 opacity-0 group-hover:opacity-5 rounded-2xl transition-opacity duration-300" />
+                          
+                          {/* Icon */}
+                          <div className="relative mb-4">
+                            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-green-500/10 to-blue-500/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                              <span className="text-3xl">{category.icon}</span>
+                            </div>
+                          </div>
+
+                          {/* Content */}
+                          <div className="relative">
+                            <h3 className="text-lg font-bold text-[var(--text-primary)] mb-2 group-hover:text-green-500 transition-colors">
+                              {category.name}
+                            </h3>
+                            <div className="flex items-center justify-between">
+                              <p className="text-sm text-[var(--text-secondary)]">
+                                {category.count || 0} apps
+                              </p>
+                              <ArrowRight className="w-5 h-5 text-[var(--text-muted)] group-hover:text-green-500 group-hover:translate-x-1 transition-all" />
+                            </div>
+                          </div>
+                        </div>
+                      </Link>
+                    </motion.div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Empty State */}
+            {categories.length === 0 && appCategories.length === 0 && (
+              <div className="text-center py-20">
+                <FolderOpen className="w-16 h-16 text-[var(--text-muted)] mx-auto mb-4" />
+                <h3 className="text-xl font-bold text-[var(--text-primary)] mb-2">No Categories Yet</h3>
+                <p className="text-[var(--text-secondary)]">
+                  Categories will appear here once content is added.
+                </p>
+              </div>
+            )}
+
+            {/* Browse All Section */}
+            <div className="mt-12 text-center">
+              <div className="p-8 rounded-2xl bg-gradient-to-br from-[var(--primary)]/10 to-green-500/10 border border-[var(--border-color)]">
+                <h2 className="text-xl font-bold text-[var(--text-primary)] mb-3">
                     Looking for something specific?
                   </h2>
                   <p className="text-[var(--text-secondary)] mb-6">
