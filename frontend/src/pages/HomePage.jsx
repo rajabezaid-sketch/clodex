@@ -386,6 +386,93 @@ export default function HomePage() {
         <InContentAd />
       </div>
 
+      {/* Featured Apps */}
+      <section className="py-12 bg-gradient-to-br from-green-500/5 to-blue-500/5">
+        <div className="section-container">
+          <div className="flex items-center justify-between mb-8">
+            <div className="flex items-center gap-3">
+              <div className="p-2 rounded-lg bg-green-500/10">
+                <Star className="w-5 h-5 text-green-500 fill-green-500" />
+              </div>
+              <h2 className="text-2xl font-bold text-[var(--text-primary)]">Featured Android Apps</h2>
+            </div>
+            <Link to="/apps" className="text-green-500 hover:underline flex items-center gap-1 text-sm font-medium">
+              View All
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          {loading ? (
+            <div className="flex items-center justify-center py-12">
+              <Loader2 className="w-8 h-8 animate-spin text-green-500" />
+            </div>
+          ) : featuredApps.length === 0 ? (
+            <div className="text-center py-12 text-[var(--text-secondary)]">
+              No featured apps yet. Check back soon!
+            </div>
+          ) : (
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {featuredApps.map((app, index) => (
+                <motion.div
+                  key={app.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.1 }}
+                >
+                  <Link to={`/apps/${app.slug}`}>
+                    <article className="software-card h-full border-green-500/20 hover:border-green-500/50">
+                      <div className="relative aspect-video overflow-hidden bg-gradient-to-br from-green-500/10 to-blue-500/10">
+                        {app.image ? (
+                          <img 
+                            src={app.image} 
+                            alt={app.name}
+                            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                            loading="lazy"
+                          />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center">
+                            <Download className="w-16 h-16 text-green-500 opacity-30" />
+                          </div>
+                        )}
+                        <div className="absolute top-3 left-3">
+                          <span className="px-2 py-1 text-xs font-medium rounded-md bg-green-500/80 text-white">
+                            Featured
+                          </span>
+                        </div>
+                      </div>
+                      <div className="p-4">
+                        <span className="text-xs text-green-500 font-medium">
+                          {app.category_name}
+                        </span>
+                        <h3 className="text-base font-bold text-[var(--text-primary)] mt-1 mb-1 line-clamp-1">{app.name}</h3>
+                        <p className="text-xs text-[var(--text-secondary)] mb-2">{app.developer || 'Unknown Developer'}</p>
+                        {(app.average_rating > 0 || app.rating_count > 0) && (
+                          <div className="mb-2">
+                            <RatingDisplay 
+                              rating={app.average_rating || 0} 
+                              count={app.rating_count || 0}
+                              size="sm"
+                            />
+                          </div>
+                        )}
+                        <p className="text-sm text-[var(--text-secondary)] line-clamp-2 mb-3">{app.description}</p>
+                        <div className="flex items-center justify-between text-xs text-[var(--text-secondary)]">
+                          <span>v{app.version}</span>
+                          <span className="flex items-center gap-1">
+                            <Download className="w-3 h-3" />
+                            {app.downloads}+
+                          </span>
+                        </div>
+                      </div>
+                    </article>
+                  </Link>
+                </motion.div>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
       {/* Featured Software */}
       <section className="py-12 bg-[var(--surface)]">
         <div className="section-container">
