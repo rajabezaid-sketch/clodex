@@ -217,7 +217,7 @@ export default function HomePage() {
             </h1>
             
             <p className="text-lg lg:text-xl text-[var(--text-secondary)] mb-10 max-w-3xl mx-auto leading-relaxed">
-              Discover thousands of premium software with detailed guides, multiple download mirrors, and lightning-fast speeds. 
+              Discover thousands of premium software and Android apps with detailed guides, multiple download mirrors, and lightning-fast speeds. 
               <span className="text-[var(--primary)] font-medium"> Safe, verified, and always free.</span>
             </p>
             
