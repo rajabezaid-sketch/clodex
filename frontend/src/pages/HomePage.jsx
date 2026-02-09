@@ -178,7 +178,7 @@ export default function HomePage() {
                       <span className="text-[var(--primary)]">Dex</span>
                       <span className="text-[var(--accent)]">.net</span>
                     </span>
-                    <span className="text-xs text-[var(--text-muted)] font-medium tracking-widest uppercase">Premium Software Hub</span>
+                    <span className="text-xs text-[var(--text-muted)] font-medium tracking-widest uppercase">Premium Software & Apps Hub</span>
                   </div>
                 </div>
               </div>
