@@ -579,32 +579,62 @@ export default function HomePage() {
                 <div className="flex items-center justify-center py-12">
                   <Loader2 className="w-8 h-8 animate-spin text-[var(--primary)]" />
                 </div>
-              ) : latestSoftware.length === 0 ? (
+              ) : latestItems.length === 0 ? (
                 <div className="text-center py-12 text-[var(--text-secondary)]">
-                  No software added yet. Check back soon!
+                  No items added yet. Check back soon!
                 </div>
               ) : (
                 <div className="grid md:grid-cols-2 gap-4">
-                  {latestSoftware.map((item, index) => (
+                  {latestItems.map((item, index) => (
                     <motion.div
                       key={item.id}
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: index * 0.1 }}
                     >
-                      <Link to={`/software/${item.slug}`}>
-                        <div className="flex gap-4 p-4 rounded-xl bg-[var(--surface)] border border-[var(--border-color)] hover:border-[var(--primary)]/50 transition-all" data-testid={`latest-software-${item.id}`}>
-                          <div className="w-16 h-16 rounded-xl overflow-hidden bg-[var(--surface-highlight)] flex-shrink-0">
-                            <img 
-                              src={item.image || 'https://images.unsplash.com/photo-1618477247222-acbdb0e159b3?w=400&q=80'} 
-                              alt={item.name}
-                              className="w-full h-full object-cover"
-                              loading="lazy"
-                            />
+                      <Link to={item.type === 'app' ? `/apps/${item.slug}` : `/software/${item.slug}`}>
+                        <div className={`flex gap-4 p-4 rounded-xl bg-[var(--surface)] border transition-all ${
+                          item.type === 'app' 
+                            ? 'border-green-500/20 hover:border-green-500/50' 
+                            : 'border-[var(--border-color)] hover:border-[var(--primary)]/50'
+                        }`}>
+                          <div className={`w-16 h-16 rounded-xl overflow-hidden flex-shrink-0 ${
+                            item.type === 'app' 
+                              ? 'bg-gradient-to-br from-green-500/10 to-blue-500/10' 
+                              : 'bg-[var(--surface-highlight)]'
+                          }`}>
+                            {item.image ? (
+                              <img 
+                                src={item.image} 
+                                alt={item.name}
+                                className="w-full h-full object-cover"
+                                loading="lazy"
+                              />
+                            ) : (
+                              <div className="w-full h-full flex items-center justify-center">
+                                <Download className={`w-8 h-8 opacity-30 ${
+                                  item.type === 'app' ? 'text-green-500' : 'text-[var(--primary)]'
+                                }`} />
+                              </div>
+                            )}
                           </div>
                           <div className="flex-1 min-w-0">
-                            <span className="text-xs text-[var(--primary)] font-medium">{item.category_name}</span>
+                            <div className="flex items-center gap-2">
+                              <span className={`text-xs font-medium ${
+                                item.type === 'app' ? 'text-green-500' : 'text-[var(--primary)]'
+                              }`}>
+                                {item.category_name}
+                              </span>
+                              {item.type === 'app' && (
+                                <span className="text-xs px-1.5 py-0.5 rounded bg-green-500/10 text-green-500">
+                                  APK
+                                </span>
+                              )}
+                            </div>
                             <h3 className="font-bold text-[var(--text-primary)] mt-0.5 truncate">{item.name}</h3>
+                            {item.type === 'app' && item.developer && (
+                              <p className="text-xs text-[var(--text-secondary)] truncate">{item.developer}</p>
+                            )}
                             <div className="flex items-center gap-3 mt-2 text-xs text-[var(--text-secondary)]">
                               <span>{item.size}</span>
                               <span>•</span>
