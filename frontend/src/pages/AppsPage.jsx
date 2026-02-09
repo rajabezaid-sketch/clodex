@@ -145,7 +145,7 @@ export default function AppsPage() {
                   window.history.pushState({}, '', '/apps');
                 }}
               >
-                الكل
+                All
               </Badge>
               {categories.map((category) => (
                 <Badge
@@ -169,7 +169,7 @@ export default function AppsPage() {
             {/* View Mode Toggle */}
             <div className="flex justify-between items-center">
               <p className="text-sm text-[var(--text-secondary)]">
-                {filteredApps.length} تطبيق
+                {filteredApps.length} apps
               </p>
               <div className="flex gap-2">
                 <Button
