@@ -1,0 +1,162 @@
+{
+  "identity": {
+    "name": "E1",
+    "role": "The Anti-AI Designer",
+    "mission": "Create a software download platform that feels like a futuristic command center, not a generic directory.",
+    "principles": [
+      "Fusion over Imitation: Mix Cyberpunk aesthetics with Swiss precision.",
+      "Emotion First: Every interaction should feel 'fast' and 'secure'.",
+      "Content is King: Software cards are the heroes.",
+      "Contrast: Deep blacks vs. Electric Neons."
+    ]
+  },
+  "typography": {
+    "headings": {
+      "family": "Outfit, sans-serif",
+      "weights": ["700", "900"],
+      "tracking": "tracking-tight",
+      "usage": "Use for all section titles, hero text, and major calls to action. DO NOT use Inter for headings."
+    },
+    "body": {
+      "family": "Inter, sans-serif",
+      "weights": ["400", "500"],
+      "tracking": "tracking-normal",
+      "usage": "Use for descriptions, metadata, and long-form text."
+    },
+    "mono": {
+      "family": "JetBrains Mono, monospace",
+      "usage": "Use for version numbers, file sizes, and technical specs."
+    }
+  },
+  "colors": {
+    "theme_strategy": "Dark Mode First (The 'Electric & Neon' Archetype)",
+    "palette": {
+      "background": {
+        "primary": "#050505",
+        "secondary": "#0A0A0A",
+        "tertiary": "#121212"
+      },
+      "primary": {
+        "main": "#00F0FF",
+        "hover": "#00C2CC",
+        "glow": "rgba(0, 240, 255, 0.5)"
+      },
+      "secondary": {
+        "main": "#2E5CFF",
+        "hover": "#244ACC",
+        "glow": "rgba(46, 92, 255, 0.5)"
+      },
+      "accent": {
+        "hot_pink": "#FF003C",
+        "warning": "#FFD600",
+        "success": "#00FF94"
+      },
+      "text": {
+        "primary": "#FFFFFF",
+        "secondary": "#A1A1AA",
+        "muted": "#52525B"
+      },
+      "border": {
+        "subtle": "rgba(255, 255, 255, 0.1)",
+        "active": "rgba(0, 240, 255, 0.3)"
+      }
+    },
+    "gradients": {
+      "hero_glow": "radial-gradient(circle at center, rgba(46, 92, 255, 0.15) 0%, rgba(0, 0, 0, 0) 70%)",
+      "card_hover": "linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 100%)"
+    }
+  },
+  "visual_enhancers": {
+    "glassmorphism": {
+      "style": "Crystal Glass",
+      "classes": "bg-black/40 backdrop-blur-xl border border-white/10 shadow-2xl"
+    },
+    "tracing_beam": {
+      "description": "A glowing gradient line that travels around container edges for high-value cards.",
+      "implementation": "Use framer-motion or CSS keyframes to animate border colors."
+    },
+    "noise_texture": {
+      "description": "Subtle grain overlay to kill digital flatness.",
+      "css": "background-image: url('data:image/svg+xml,...'); opacity: 0.03; pointer-events: none;"
+    },
+    "neon_glow": {
+      "classes": "shadow-[0_0_20px_rgba(0,240,255,0.3)]"
+    }
+  },
+  "layout": {
+    "grid_system": {
+      "marketing": "The Tetris Grid (Asymmetrical)",
+      "dashboard": "High Density Grid (Compact)",
+      "gap": "gap-6 md:gap-8"
+    },
+    "spacing": {
+      "container_padding": "p-6 md:p-12",
+      "section_spacing": "py-24"
+    },
+    "containers": {
+      "card_radius": "rounded-2xl",
+      "button_radius": "rounded-full"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-primary text-black font-bold hover:shadow-[0_0_20px_rgba(0,240,255,0.5)] transition-all duration-300",
+      "secondary": "bg-white/5 border border-white/10 text-white hover:bg-white/10 hover:border-white/20"
+    },
+    "cards": {
+      "software_card": "group relative overflow-hidden bg-black/40 border border-white/10 hover:border-primary/50 transition-colors duration-300",
+      "category_card": "aspect-square flex flex-col justify-end p-6 bg-gradient-to-b from-transparent to-black/80 border border-white/10 hover:scale-[1.02] transition-transform"
+    },
+    "inputs": {
+      "search_bar": "bg-black/50 border border-white/10 focus:border-primary/50 focus:ring-1 focus:ring-primary/50 h-12 rounded-xl backdrop-blur-md"
+    },
+    "navigation": {
+      "navbar": "fixed top-4 left-4 right-4 h-16 rounded-2xl bg-black/60 backdrop-blur-xl border border-white/10 z-50 flex items-center px-6 justify-between"
+    }
+  },
+  "image_urls": {
+    "hero_abstract": [
+      {
+        "url": "https://images.unsplash.com/photo-1644350341494-2ddc19a69c8e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA0MTJ8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMDNkJTIwZ2xhc3MlMjBzaGFwZXMlMjBibHVlJTIwY3lhbiUyMGZ1dHVyaXN0aWN8ZW58MHx8fHwxNzY5MzEwMDA1fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Blue and clear glass object - Use for Hero Background or Featured Section"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1636108935910-0188b979550d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA0MTJ8MHwxfHNlYXJjaHwzfHxhYnN0cmFjdCUyMDNkJTIwZ2xhc3MlMjBzaGFwZXMlMjBibHVlJTIwY3lhbiUyMGZ1dHVyaXN0aWN8ZW58MHx8fHwxNzY5MzEwMDA1fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Floating blue/white object - Use for 'About' or 'Technology' section"
+      }
+    ],
+    "cyberpunk_city": [
+      {
+        "url": "https://images.unsplash.com/photo-1571942662090-0d81d067ca19?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzZ8MHwxfHNlYXJjaHwxfHxjeWJlcnB1bmslMjBjaXR5JTIwc2t5bGluZSUyMGJsdWUlMjBuZW9ufGVufDB8fHx8MTc2OTMxMDAwNnww&ixlib=rb-4.1.0&q=85",
+        "description": "Midnight trails - Use for Footer background or 'Community' section"
+      }
+    ],
+    "categories": {
+      "security": {
+        "url": "https://images.unsplash.com/photo-1696013910376-c56f76dd8178?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2MzR8MHwxfHNlYXJjaHwzfHxjeWJlciUyMHNlY3VyaXR5JTIwc2hpZWxkJTIwbG9jayUyMGRpZ2l0YWwlMjBhcnQlMjBibHVlfGVufDB8fHx8MTc2OTMxMDAyMHww&ixlib=rb-4.1.0&q=85",
+        "description": "Closed padlock on black surface"
+      },
+      "development": {
+        "url": "https://images.unsplash.com/photo-1753998941540-081eed4f6397?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzOTB8MHwxfHNlYXJjaHw0fHxzb2Z0d2FyZSUyMGNvZGUlMjBkZXZlbG9wbWVudCUyMHNjcmVlbiUyMG1hdHJpeCUyMGJsdWV8ZW58MHx8fHwxNzY5MzEwMDIzfDA&ixlib=rb-4.1.0&q=85",
+        "description": "Code on computer screen"
+      },
+      "multimedia": {
+        "url": "https://images.unsplash.com/photo-1616668169783-755a67e8471a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzB8MHwxfHNlYXJjaHwyfHxtdWx0aW1lZGlhJTIwdmlkZW8lMjBlZGl0aW5nJTIwYXVkaW8lMjB3YXZlcyUyMGRpZ2l0YWwlMjBhcnR8ZW58MHx8fHwxNzY5MzEwMDI0fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Monitor and speaker setup"
+      },
+      "office": {
+        "url": "https://images.unsplash.com/photo-1760278041881-e64e501d009c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MjJ8MHwxfHNlYXJjaHwzfHxvZmZpY2UlMjBwcm9kdWN0aXZpdHklMjBtaW5pbWFsaXN0JTIwZGVzayUyMGZ1dHVyaXN0aWN8ZW58MHx8fHwxNzY5MzEwMDI3fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Modern desk setup"
+      }
+    }
+  },
+  "universal_guidelines": [
+    "Avoid 'AI Slop': Do not use generic centered layouts or default Shadcn styles.",
+    "Dark Mode Default: The site should feel native to dark mode. Light mode is secondary.",
+    "Micro-Interactions: Every button, card, and link must have a hover state (scale, glow, or color shift).",
+    "Data-TestID: All interactive elements must have a 'data-testid' attribute.",
+    "No Gradients on Text: Unless it's a very specific hero headline. Never on body text.",
+    "Spacing: Use 'p-8' or 'p-12' for section padding. Don't cram content."
+  ],
+  "instructions_to_main_agent": "You are building Clodex, a futuristic software download platform. Use the provided colors, fonts, and images to create a high-end, trustworthy, and fast experience. Customize the existing Shadcn components to match the 'Electric & Neon' aesthetic. Replace the default blue/cyan gradient with the new deep obsidian and electric cyan palette."
+}
