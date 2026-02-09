@@ -201,7 +201,7 @@ export default function HomePage() {
               <br />
               <span className="relative inline-block">
                 <span className="bg-gradient-to-r from-[var(--primary)] via-[#8B5CF6] to-[var(--accent)] bg-clip-text text-transparent">
-                  Software for Free
+                  Software & Apps Free
                 </span>
                 <svg className="absolute -bottom-2 left-0 w-full" viewBox="0 0 300 12" fill="none">
                   <path d="M2 10C50 4 150 2 298 10" stroke="url(#underline-gradient)" strokeWidth="4" strokeLinecap="round"/>
