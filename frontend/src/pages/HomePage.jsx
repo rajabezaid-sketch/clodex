@@ -6,6 +6,7 @@ import {
   Download, 
   Star, 
   ArrowRight,
+  ChevronRight,
   Monitor,
   Shield,
   Video,
