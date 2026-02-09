@@ -56,8 +56,26 @@ export default function SoftwareListPage() {
       if (selectedCategory) params.category = selectedCategory;
       if (initialSearch) params.search = initialSearch;
       
-      const data = await publicAPI.getSoftware(params);
-      setSoftware(data);
+      if (isTopDownloads) {
+        // Fetch both software and apps for top downloads
+        const [softwareData, appsData] = await Promise.all([
+          publicAPI.getSoftware(params).catch(() => []),
+          publicAPI.getApps(params).catch(() => [])
+        ]);
+        
+        // Combine and sort by downloads
+        const combined = [
+          ...softwareData.map(s => ({ ...s, type: 'software' })),
+          ...appsData.map(a => ({ ...a, type: 'app' }))
+        ];
+        
+        combined.sort((a, b) => (b.downloads || 0) - (a.downloads || 0));
+        setSoftware(combined);
+      } else {
+        // Normal software list
+        const data = await publicAPI.getSoftware(params);
+        setSoftware(data);
+      }
     } catch (error) {
       console.error('Error fetching software:', error);
     } finally {
