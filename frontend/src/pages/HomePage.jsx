@@ -272,45 +272,96 @@ export default function HomePage() {
       {/* Categories Section */}
       <section className="py-12">
         <div className="section-container">
-          <div className="flex items-center justify-between mb-8">
-            <h2 className="text-2xl font-bold text-[var(--text-primary)]">Browse Categories</h2>
-            <Link to="/categories" className="text-[var(--primary)] hover:underline flex items-center gap-1 text-sm font-medium">
-              View All
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+          {/* Software Categories */}
+          <div className="mb-12">
+            <div className="flex items-center justify-between mb-8">
+              <div>
+                <h2 className="text-2xl font-bold text-[var(--text-primary)]">تصنيفات البرامج</h2>
+                <p className="text-sm text-[var(--text-secondary)] mt-1">تصفح برامج Windows حسب الفئة</p>
+              </div>
+              <Link to="/categories" className="text-[var(--primary)] hover:underline flex items-center gap-1 text-sm font-medium">
+                عرض الكل
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            {loading ? (
+              <div className="flex items-center justify-center py-12">
+                <Loader2 className="w-8 h-8 animate-spin text-[var(--primary)]" />
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4">
+                {categories.slice(0, 8).map((category, index) => {
+                  const IconComponent = iconMap[category.icon] || Monitor;
+                  return (
+                    <motion.div
+                      key={category.id}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: index * 0.05 }}
+                    >
+                      <Link
+                        to={`/category/${category.slug}`}
+                        className="flex flex-col items-center justify-center p-4 rounded-2xl bg-[var(--surface)] border border-[var(--border-color)] hover:border-[var(--primary)]/50 hover:bg-[var(--primary)]/5 transition-all group"
+                        data-testid={`category-${category.slug}`}
+                      >
+                        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[var(--primary)]/10 to-[#06B6D4]/10 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                          <IconComponent className="w-6 h-6 text-[var(--primary)]" />
+                        </div>
+                        <span className="text-sm font-medium text-[var(--text-primary)] text-center">{category.name}</span>
+                        <span className="text-xs text-[var(--text-secondary)] mt-1">{category.count || 0}</span>
+                      </Link>
+                    </motion.div>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
-          {loading ? (
-            <div className="flex items-center justify-center py-12">
-              <Loader2 className="w-8 h-8 animate-spin text-[var(--primary)]" />
+          {/* App Categories */}
+          <div>
+            <div className="flex items-center justify-between mb-8">
+              <div>
+                <h2 className="text-2xl font-bold text-[var(--text-primary)]">تصنيفات التطبيقات</h2>
+                <p className="text-sm text-[var(--text-secondary)] mt-1">تصفح تطبيقات Android حسب الفئة</p>
+              </div>
+              <Link to="/apps" className="text-green-500 hover:underline flex items-center gap-1 text-sm font-medium">
+                عرض الكل
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
-          ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4">
-              {categories.map((category, index) => {
-                const IconComponent = iconMap[category.icon] || Monitor;
-                return (
-                  <motion.div
-                    key={category.id}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.05 }}
-                  >
-                    <Link
-                      to={`/category/${category.slug}`}
-                      className="flex flex-col items-center justify-center p-4 rounded-2xl bg-[var(--surface)] border border-[var(--border-color)] hover:border-[var(--primary)]/50 hover:bg-[var(--primary)]/5 transition-all group"
-                      data-testid={`category-${category.slug}`}
+
+            {loading ? (
+              <div className="flex items-center justify-center py-12">
+                <Loader2 className="w-8 h-8 animate-spin text-green-500" />
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4">
+                {appCategories.slice(0, 8).map((category, index) => {
+                  return (
+                    <motion.div
+                      key={category.id}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: index * 0.05 }}
                     >
-                      <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[var(--primary)]/10 to-[#06B6D4]/10 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
-                        <IconComponent className="w-6 h-6 text-[var(--primary)]" />
-                      </div>
-                      <span className="text-sm font-medium text-[var(--text-primary)] text-center">{category.name}</span>
-                      <span className="text-xs text-[var(--text-secondary)] mt-1">{category.count || 0}</span>
-                    </Link>
-                  </motion.div>
-                );
-              })}
-            </div>
-          )}
+                      <Link
+                        to={`/apps/category/${category.slug}`}
+                        className="flex flex-col items-center justify-center p-4 rounded-2xl bg-[var(--surface)] border border-green-500/20 hover:border-green-500/50 hover:bg-green-500/5 transition-all group"
+                        data-testid={`app-category-${category.slug}`}
+                      >
+                        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500/10 to-blue-500/10 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                          <span className="text-2xl">{category.icon}</span>
+                        </div>
+                        <span className="text-sm font-medium text-[var(--text-primary)] text-center">{category.name}</span>
+                        <span className="text-xs text-[var(--text-secondary)] mt-1">{category.count || 0}</span>
+                      </Link>
+                    </motion.div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
         </div>
       </section>
 
