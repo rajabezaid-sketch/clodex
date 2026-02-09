@@ -1684,6 +1684,297 @@ async def delete_request(request_id: str, admin = Depends(require_permission("re
         raise HTTPException(status_code=404, detail="Request not found")
     return {"message": "Request deleted"}
 
+# ============ APK/Android App Routes ============
+
+@api_router.get("/apks", response_model=List[APKResponse])
+async def get_all_apks(category: Optional[str] = None, search: Optional[str] = None, featured: Optional[bool] = None):
+    """Public endpoint - Get all Android apps"""
+    query = {}
+    if category:
+        query["category"] = category
+    if search:
+        query["$or"] = [
+            {"name": {"$regex": search, "$options": "i"}},
+            {"description": {"$regex": search, "$options": "i"}},
+            {"developer": {"$regex": search, "$options": "i"}}
+        ]
+    if featured is not None:
+        query["featured"] = featured
+    
+    apks = await db.apks.find(query, {"_id": 0}).sort("created_at", -1).to_list(100)
+    return [APKResponse(**apk) for apk in apks]
+
+@api_router.get("/apks/{slug}", response_model=APKResponse)
+async def get_apk_by_slug(slug: str):
+    """Public endpoint - Get Android app by slug"""
+    apk = await db.apks.find_one({"slug": slug}, {"_id": 0})
+    if not apk:
+        raise HTTPException(status_code=404, detail="App not found")
+    return APKResponse(**apk)
+
+@api_router.post("/apks/{apk_id}/download")
+async def increment_apk_download(apk_id: str):
+    """Public endpoint - Increment APK download count"""
+    result = await db.apks.update_one(
+        {"id": apk_id},
+        {"$inc": {"downloads": 1}}
+    )
+    return {"success": True}
+
+@api_router.post("/admin/apks", response_model=APKResponse)
+async def create_apk(data: APKCreate, admin = Depends(require_permission("software.create"))):
+    """Admin endpoint - Create new Android app"""
+    apk_id = str(uuid.uuid4())
+    apk = {
+        "id": apk_id,
+        "name": data.name,
+        "slug": data.slug,
+        "description": data.description,
+        "long_description": data.long_description or "",
+        "category": data.category,
+        "category_name": data.category_name,
+        "package_name": data.package_name,
+        "version": data.version,
+        "version_code": data.version_code or "",
+        "size": data.size,
+        "image": data.image or "",
+        "gallery": data.gallery or [],
+        "download_links": [link.model_dump() for link in data.download_links],
+        "developer": data.developer or "",
+        "min_android": data.min_android or "5.0",
+        "permissions": data.permissions or [],
+        "whats_new": data.whats_new or "",
+        "downloads": 0,
+        "file_name": data.file_name or "",
+        "tags": data.tags or [],
+        "featured": data.featured or False,
+        "created_at": datetime.now(timezone.utc).isoformat(),
+        "updated_at": None,
+        "version_history": []
+    }
+    
+    await db.apks.insert_one(apk)
+    
+    # Update app category count
+    await db.app_categories.update_one(
+        {"slug": data.category},
+        {"$inc": {"count": 1}},
+        upsert=True
+    )
+    
+    # Log activity
+    await log_activity(admin, "create", "apk", apk_id, data.name, f"Created Android app: {data.name}")
+    
+    return APKResponse(**apk)
+
+@api_router.put("/admin/apks/{apk_id}", response_model=APKResponse)
+async def update_apk(apk_id: str, data: APKUpdate, admin = Depends(require_permission("software.edit"))):
+    """Admin endpoint - Update Android app"""
+    update_data = {}
+    
+    for field, value in data.model_dump(exclude_unset=True).items():
+        if value is not None:
+            if field == 'download_links' and value:
+                update_data[field] = [link if isinstance(link, dict) else link.model_dump() for link in value]
+            else:
+                update_data[field] = value
+    
+    update_data["updated_at"] = datetime.now(timezone.utc).isoformat()
+    
+    result = await db.apks.update_one(
+        {"id": apk_id},
+        {"$set": update_data}
+    )
+    
+    if result.matched_count == 0:
+        raise HTTPException(status_code=404, detail="App not found")
+    
+    apk = await db.apks.find_one({"id": apk_id}, {"_id": 0})
+    
+    # Log activity
+    await log_activity(admin, "update", "apk", apk_id, apk.get("name"), f"Updated Android app: {apk.get('name')}")
+    
+    return APKResponse(**apk)
+
+@api_router.delete("/admin/apks/{apk_id}")
+async def delete_apk(apk_id: str, admin = Depends(require_permission("software.delete"))):
+    """Admin endpoint - Delete Android app"""
+    apk = await db.apks.find_one({"id": apk_id}, {"_id": 0})
+    if not apk:
+        raise HTTPException(status_code=404, detail="App not found")
+    
+    apk_name = apk.get("name")
+    await db.apks.delete_one({"id": apk_id})
+    
+    # Update app category count
+    await db.app_categories.update_one(
+        {"slug": apk["category"]},
+        {"$inc": {"count": -1}}
+    )
+    
+    # Delete related comments and ratings
+    await db.apk_comments.delete_many({"apk_id": apk_id})
+    await db.apk_ratings.delete_many({"apk_id": apk_id})
+    
+    # Log activity
+    await log_activity(admin, "delete", "apk", apk_id, apk_name, f"Deleted Android app: {apk_name}")
+    
+    return {"message": "App deleted"}
+
+# ============ App Category Routes ============
+
+@api_router.get("/app-categories", response_model=List[AppCategoryResponse])
+async def get_all_app_categories():
+    """Public endpoint - Get all Android app categories"""
+    categories = await db.app_categories.find({}, {"_id": 0}).to_list(50)
+    return [AppCategoryResponse(**c) for c in categories]
+
+@api_router.post("/admin/app-categories", response_model=AppCategoryResponse)
+async def create_app_category(data: AppCategoryCreate, admin = Depends(require_permission("categories.create"))):
+    """Admin endpoint - Create Android app category"""
+    category_id = str(uuid.uuid4())
+    category = {
+        "id": category_id,
+        "name": data.name,
+        "slug": data.slug,
+        "icon": data.icon,
+        "count": 0
+    }
+    
+    await db.app_categories.insert_one(category)
+    return AppCategoryResponse(**category)
+
+@api_router.put("/admin/app-categories/{category_id}", response_model=AppCategoryResponse)
+async def update_app_category(category_id: str, data: AppCategoryCreate, admin = Depends(require_permission("categories.edit"))):
+    """Admin endpoint - Update Android app category"""
+    result = await db.app_categories.update_one(
+        {"id": category_id},
+        {"$set": {"name": data.name, "slug": data.slug, "icon": data.icon}}
+    )
+    if result.matched_count == 0:
+        raise HTTPException(status_code=404, detail="Category not found")
+    
+    category = await db.app_categories.find_one({"id": category_id}, {"_id": 0})
+    return AppCategoryResponse(**category)
+
+@api_router.delete("/admin/app-categories/{category_id}")
+async def delete_app_category(category_id: str, admin = Depends(require_permission("categories.delete"))):
+    """Admin endpoint - Delete Android app category"""
+    result = await db.app_categories.delete_one({"id": category_id})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Category not found")
+    return {"message": "Category deleted"}
+
+# ============ APK Comments & Ratings ============
+
+@api_router.get("/apk-comments/{apk_id}")
+async def get_apk_comments(apk_id: str):
+    """Public endpoint - Get approved comments for an APK"""
+    comments = await db.apk_comments.find(
+        {"apk_id": apk_id, "status": "approved"}, 
+        {"_id": 0}
+    ).sort("created_at", -1).to_list(100)
+    return comments
+
+@api_router.post("/apk-comments")
+async def create_apk_comment(apk_id: str, name: str, content: str):
+    """Public endpoint - Create comment for APK"""
+    comment_id = str(uuid.uuid4())
+    comment = {
+        "id": comment_id,
+        "apk_id": apk_id,
+        "name": name,
+        "content": content,
+        "status": "pending",
+        "created_at": datetime.now(timezone.utc).isoformat()
+    }
+    
+    await db.apk_comments.insert_one(comment)
+    return comment
+
+@api_router.get("/apk-ratings/{apk_id}")
+async def get_apk_ratings(apk_id: str):
+    """Public endpoint - Get ratings summary for APK"""
+    ratings = await db.apk_ratings.find({"apk_id": apk_id}, {"_id": 0}).to_list(1000)
+    
+    if not ratings:
+        return {
+            "average_rating": 0,
+            "rating_count": 0,
+            "distribution": {1: 0, 2: 0, 3: 0, 4: 0, 5: 0}
+        }
+    
+    total = sum(r["rating"] for r in ratings)
+    count = len(ratings)
+    
+    distribution = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0}
+    for r in ratings:
+        distribution[r["rating"]] += 1
+    
+    return {
+        "average_rating": round(total / count, 1),
+        "rating_count": count,
+        "distribution": distribution
+    }
+
+@api_router.post("/apk-ratings")
+async def submit_apk_rating(apk_id: str, rating: int, user_name: Optional[str] = None, request: Request = None):
+    """Public endpoint - Submit rating for APK"""
+    if rating < 1 or rating > 5:
+        raise HTTPException(status_code=400, detail="Rating must be between 1 and 5")
+    
+    # Get client IP hash
+    client_ip = request.client.host if request else "unknown"
+    forwarded = request.headers.get("X-Forwarded-For") if request else None
+    if forwarded:
+        client_ip = forwarded.split(",")[0].strip()
+    ip_hash = hashlib.md5(client_ip.encode()).hexdigest()[:16]
+    
+    # Check if already rated
+    existing = await db.apk_ratings.find_one({
+        "apk_id": apk_id,
+        "ip_hash": ip_hash
+    })
+    
+    if existing:
+        await db.apk_ratings.update_one(
+            {"id": existing["id"]},
+            {"$set": {
+                "rating": rating,
+                "updated_at": datetime.now(timezone.utc).isoformat()
+            }}
+        )
+        rating_id = existing["id"]
+    else:
+        rating_id = str(uuid.uuid4())
+        rating_doc = {
+            "id": rating_id,
+            "apk_id": apk_id,
+            "rating": rating,
+            "user_name": user_name or "Anonymous",
+            "ip_hash": ip_hash,
+            "created_at": datetime.now(timezone.utc).isoformat()
+        }
+        await db.apk_ratings.insert_one(rating_doc)
+    
+    # Update APK average rating
+    all_ratings = await db.apk_ratings.find({"apk_id": apk_id}, {"rating": 1}).to_list(10000)
+    if all_ratings:
+        avg = sum(r["rating"] for r in all_ratings) / len(all_ratings)
+        await db.apks.update_one(
+            {"id": apk_id},
+            {"$set": {
+                "average_rating": round(avg, 1),
+                "rating_count": len(all_ratings)
+            }}
+        )
+    
+    return {
+        "message": "Rating submitted successfully",
+        "rating_id": rating_id,
+        "is_update": existing is not None
+    }
+
 # ============ Upload Routes ============
 
 @api_router.post("/admin/upload")
