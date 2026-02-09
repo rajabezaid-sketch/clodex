@@ -110,7 +110,10 @@ export default function AdminDashboard() {
     total_comments: 0,
     pending_comments: 0,
     total_ads: 0,
-    active_ads: 0
+    active_ads: 0,
+    total_apks: 0,
+    total_apk_downloads: 0,
+    total_app_categories: 0
   });
   const [softwareList, setSoftwareList] = useState([]);
   const [categories, setCategories] = useState([]);
