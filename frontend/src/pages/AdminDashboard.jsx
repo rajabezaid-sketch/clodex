@@ -1893,7 +1893,7 @@ export default function AdminDashboard() {
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
               <div className="mb-6">
                 <h1 className="text-2xl font-bold text-[var(--text-primary)]">Comments Management</h1>
-                <p className="text-[var(--text-secondary)]">Review and moderate user comments</p>
+                <p className="text-[var(--text-secondary)]">Review and moderate comments for software and apps</p>
               </div>
 
               <div className="flex gap-2 mb-6 flex-wrap">
