@@ -211,22 +211,45 @@ export default function SoftwareListPage() {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: index * 0.05 }}
                     >
-                      <Link to={`/software/${item.slug}`}>
-                        <div className="software-card h-full" data-testid={`software-card-${item.id}`}>
-                          <div className="relative aspect-video overflow-hidden bg-[var(--surface-highlight)]">
-                            <img 
-                              src={item.image || 'https://images.unsplash.com/photo-1618477247222-acbdb0e159b3?w=400&q=80'} 
-                              alt={item.name}
-                              className="w-full h-full object-cover"
-                            />
-                            <div className="absolute top-3 left-3">
+                      <Link to={item.type === 'app' ? `/apps/${item.slug}` : `/software/${item.slug}`}>
+                        <div className={`software-card h-full ${
+                          item.type === 'app' ? 'border-green-500/20 hover:border-green-500/50' : ''
+                        }`}>
+                          <div className={`relative aspect-video overflow-hidden ${
+                            item.type === 'app' 
+                              ? 'bg-gradient-to-br from-green-500/10 to-blue-500/10'
+                              : 'bg-[var(--surface-highlight)]'
+                          }`}>
+                            {item.image ? (
+                              <img 
+                                src={item.image} 
+                                alt={item.name}
+                                className="w-full h-full object-cover"
+                              />
+                            ) : (
+                              <div className="w-full h-full flex items-center justify-center">
+                                {item.type === 'app' ? (
+                                  <Smartphone className="w-16 h-16 text-green-500 opacity-30" />
+                                ) : (
+                                  <Download className="w-16 h-16 text-[var(--primary)] opacity-30" />
+                                )}
+                              </div>
+                            )}
+                            <div className="absolute top-3 left-3 flex gap-2">
                               <Badge variant="secondary" className="bg-[var(--background)]/80 backdrop-blur text-xs">
                                 {item.license || 'Free'}
                               </Badge>
+                              {item.type === 'app' && (
+                                <Badge className="bg-green-500/80 text-white text-xs">
+                                  APK
+                                </Badge>
+                              )}
                             </div>
                           </div>
                           <div className="p-4">
-                            <span className="text-xs text-[var(--primary)] font-medium">
+                            <span className={`text-xs font-medium ${
+                              item.type === 'app' ? 'text-green-500' : 'text-[var(--primary)]'
+                            }`}>
                               {item.category_name}
                             </span>
                             <h3 className="text-base font-bold text-[var(--text-primary)] mt-1 mb-2 line-clamp-1">{item.name}</h3>
