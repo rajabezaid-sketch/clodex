@@ -1184,6 +1184,7 @@ export default function AdminDashboard() {
     { icon: LayoutDashboard, label: 'Dashboard', id: 'dashboard', permission: null }, // Everyone
     { icon: BarChart3, label: 'Analytics', id: 'analytics', permission: 'analytics.view' },
     { icon: Package, label: 'Software', id: 'software', permission: 'software.view' },
+    { icon: Smartphone, label: 'Android Apps', id: 'apps', permission: 'software.view' },
     { icon: ArrowUpCircle, label: 'Updates', id: 'updates', badge: recentUpdates.length > 0 ? recentUpdates.length : null, permission: 'software.view' },
     { icon: FolderOpen, label: 'Categories', id: 'categories', permission: 'categories.view' },
     { icon: MessageSquare, label: 'Comments', id: 'comments', badge: pendingCount > 0 ? pendingCount : null, permission: 'comments.view' },
