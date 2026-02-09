@@ -333,7 +333,7 @@ function AppListItem({ app }) {
               </div>
               {app.featured && (
                 <Badge className="bg-gradient-to-r from-green-500 to-blue-500 flex-shrink-0">
-                  مميز
+                  Featured
                 </Badge>
               )}
             </div>
