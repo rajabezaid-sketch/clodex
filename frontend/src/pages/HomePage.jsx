@@ -322,11 +322,11 @@ export default function HomePage() {
           <div>
             <div className="flex items-center justify-between mb-8">
               <div>
-                <h2 className="text-2xl font-bold text-[var(--text-primary)]">تصنيفات التطبيقات</h2>
-                <p className="text-sm text-[var(--text-secondary)] mt-1">تصفح تطبيقات Android حسب الفئة</p>
+                <h2 className="text-2xl font-bold text-[var(--text-primary)]">Android Apps Categories</h2>
+                <p className="text-sm text-[var(--text-secondary)] mt-1">Browse Android apps by category</p>
               </div>
               <Link to="/apps" className="text-green-500 hover:underline flex items-center gap-1 text-sm font-medium">
-                عرض الكل
+                View All
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
