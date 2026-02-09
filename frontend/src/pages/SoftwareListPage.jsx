@@ -276,14 +276,32 @@ export default function SoftwareListPage() {
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: index * 0.05 }}
                     >
-                      <Link to={`/software/${item.slug}`}>
-                        <div className="flex gap-4 p-4 rounded-xl bg-[var(--surface)] border border-[var(--border-color)] hover:border-[var(--primary)]/50 transition-colors" data-testid={`software-list-${item.id}`}>
-                          <div className="w-20 h-20 rounded-xl overflow-hidden bg-[var(--surface-highlight)] flex-shrink-0">
-                            <img 
-                              src={item.image || 'https://images.unsplash.com/photo-1618477247222-acbdb0e159b3?w=400&q=80'} 
-                              alt={item.name}
-                              className="w-full h-full object-cover"
-                            />
+                      <Link to={item.type === 'app' ? `/apps/${item.slug}` : `/software/${item.slug}`}>
+                        <div className={`flex gap-4 p-4 rounded-xl bg-[var(--surface)] border transition-colors ${
+                          item.type === 'app' 
+                            ? 'border-green-500/20 hover:border-green-500/50'
+                            : 'border-[var(--border-color)] hover:border-[var(--primary)]/50'
+                        }`}>
+                          <div className={`w-20 h-20 rounded-xl overflow-hidden flex-shrink-0 ${
+                            item.type === 'app'
+                              ? 'bg-gradient-to-br from-green-500/10 to-blue-500/10'
+                              : 'bg-[var(--surface-highlight)]'
+                          }`}>
+                            {item.image ? (
+                              <img 
+                                src={item.image} 
+                                alt={item.name}
+                                className="w-full h-full object-cover"
+                              />
+                            ) : (
+                              <div className="w-full h-full flex items-center justify-center">
+                                {item.type === 'app' ? (
+                                  <Smartphone className="w-10 h-10 text-green-500 opacity-30" />
+                                ) : (
+                                  <Download className="w-10 h-10 text-[var(--primary)] opacity-30" />
+                                )}
+                              </div>
+                            )}
                           </div>
                           <div className="flex-1 min-w-0">
                             <div className="flex items-start justify-between gap-4">
