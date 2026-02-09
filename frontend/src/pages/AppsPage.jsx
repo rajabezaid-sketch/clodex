@@ -204,10 +204,10 @@ export default function AppsPage() {
                 <div className="text-center py-20">
                   <Smartphone className="w-16 h-16 mx-auto mb-4 text-[var(--text-secondary)] opacity-50" />
                   <h3 className="text-xl font-semibold text-[var(--text-primary)] mb-2">
-                    لم يتم العثور على تطبيقات
+                    No apps found
                   </h3>
                   <p className="text-[var(--text-secondary)]">
-                    جرب البحث بكلمات مفتاحية أخرى
+                    Try searching with different keywords
                   </p>
                 </div>
               ) : (
