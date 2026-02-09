@@ -61,6 +61,12 @@ export const publicAPI = {
     return data;
   },
   
+  // App Categories
+  getAppCategories: async () => {
+    const { data } = await apiClient.get('/app-categories');
+    return data;
+  },
+  
   // Comments
   getComments: async (softwareId) => {
     const { data } = await apiClient.get(`/comments/${softwareId}`);
