@@ -306,8 +306,20 @@ export default function SoftwareListPage() {
                           <div className="flex-1 min-w-0">
                             <div className="flex items-start justify-between gap-4">
                               <div>
-                                <span className="text-xs text-[var(--primary)] font-medium">{item.category_name}</span>
+                                <div className="flex items-center gap-2">
+                                  <span className={`text-xs font-medium ${
+                                    item.type === 'app' ? 'text-green-500' : 'text-[var(--primary)]'
+                                  }`}>
+                                    {item.category_name}
+                                  </span>
+                                  {item.type === 'app' && (
+                                    <Badge className="bg-green-500/10 text-green-500 text-xs">APK</Badge>
+                                  )}
+                                </div>
                                 <h3 className="font-bold text-[var(--text-primary)] mt-1">{item.name}</h3>
+                                {item.type === 'app' && item.developer && (
+                                  <p className="text-xs text-[var(--text-secondary)] mt-0.5">{item.developer}</p>
+                                )}
                                 <p className="text-sm text-[var(--text-secondary)] line-clamp-1 mt-1">{item.description}</p>
                               </div>
                               <Badge variant="secondary" className="flex-shrink-0">
