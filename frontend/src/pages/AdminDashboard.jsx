@@ -1992,7 +1992,7 @@ export default function AdminDashboard() {
               <div className="flex items-center justify-between mb-6">
                 <div>
                   <h1 className="text-2xl font-bold text-[var(--text-primary)]">Categories Management</h1>
-                  <p className="text-[var(--text-secondary)]">Manage software categories</p>
+                  <p className="text-[var(--text-secondary)]">Manage software and app categories</p>
                 </div>
                 {canCreate('categories') && (
                   <Button className="rounded-lg" onClick={() => openCategoryModal()}>
@@ -2001,29 +2001,59 @@ export default function AdminDashboard() {
                 )}
               </div>
 
-              <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-                {categories.map((cat) => (
-                  <div key={cat.id} className="p-4 rounded-xl bg-[var(--surface)] border border-[var(--border-color)]">
-                    <div className="flex items-center justify-between mb-2">
-                      <h3 className="font-medium text-[var(--text-primary)]">{cat.name}</h3>
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button variant="ghost" size="icon"><MoreVertical className="w-4 h-4" /></Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end" className="bg-[var(--surface)] border-[var(--border-color)]">
-                          <DropdownMenuItem onClick={() => openCategoryModal(cat)} className="cursor-pointer">
-                            <Edit className="w-4 h-4 mr-2" />Edit
-                          </DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => handleDeleteCategory(cat.id)} className="cursor-pointer text-red-500">
-                            <Trash2 className="w-4 h-4 mr-2" />Delete
-                          </DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
+              {/* Software Categories */}
+              <div className="mb-8">
+                <div className="flex items-center gap-2 mb-4">
+                  <Package className="w-5 h-5 text-blue-500" />
+                  <h2 className="text-xl font-bold text-[var(--text-primary)]">Software Categories</h2>
+                  <Badge variant="secondary">{categories.length}</Badge>
+                </div>
+                <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                  {categories.map((cat) => (
+                    <div key={cat.id} className="p-4 rounded-xl bg-[var(--surface)] border border-[var(--border-color)]">
+                      <div className="flex items-center justify-between mb-2">
+                        <h3 className="font-medium text-[var(--text-primary)]">{cat.name}</h3>
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" size="icon"><MoreVertical className="w-4 h-4" /></Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end" className="bg-[var(--surface)] border-[var(--border-color)]">
+                            <DropdownMenuItem onClick={() => openCategoryModal(cat)} className="cursor-pointer">
+                              <Edit className="w-4 h-4 mr-2" />Edit
+                            </DropdownMenuItem>
+                            <DropdownMenuItem onClick={() => handleDeleteCategory(cat.id)} className="cursor-pointer text-red-500">
+                              <Trash2 className="w-4 h-4 mr-2" />Delete
+                            </DropdownMenuItem>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      </div>
+                      <p className="text-sm text-[var(--text-secondary)]">{cat.count || 0} software</p>
+                      <p className="text-xs text-[var(--text-muted)] mt-1">Icon: {cat.icon}</p>
                     </div>
-                    <p className="text-sm text-[var(--text-secondary)]">{cat.count || 0} software</p>
-                    <p className="text-xs text-[var(--text-muted)] mt-1">Icon: {cat.icon}</p>
-                  </div>
-                ))}
+                  ))}
+                </div>
+              </div>
+
+              {/* App Categories */}
+              <div>
+                <div className="flex items-center gap-2 mb-4">
+                  <Smartphone className="w-5 h-5 text-green-500" />
+                  <h2 className="text-xl font-bold text-[var(--text-primary)]">Android App Categories</h2>
+                  <Badge variant="secondary" className="bg-green-500/10 text-green-500">{stats.total_app_categories || 10}</Badge>
+                </div>
+                <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-4">
+                  {['Games 🎮', 'Social 💬', 'Tools 🔧', 'Entertainment 🎬', 'Education 📚', 'Photography 📷', 'Productivity 📊', 'Music 🎵', 'Health & Fitness 💪', 'Shopping 🛒'].map((cat, index) => (
+                    <div key={index} className="p-4 rounded-xl bg-[var(--surface)] border border-green-500/20">
+                      <h3 className="font-medium text-[var(--text-primary)] mb-2">{cat}</h3>
+                      <p className="text-sm text-[var(--text-secondary)]">Ready</p>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-4 p-4 rounded-lg bg-green-500/10 border border-green-500/20">
+                  <p className="text-sm text-[var(--text-secondary)]">
+                    <strong className="text-green-500">✓</strong> 10 Android app categories are pre-configured and ready to use.
+                  </p>
+                </div>
               </div>
             </motion.div>
           )}
