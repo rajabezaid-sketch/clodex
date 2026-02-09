@@ -255,7 +255,7 @@ export default function AppDetailPage() {
               {/* Screenshots */}
               {images.length > 0 && (
                 <div className="card">
-                  <h2 className="text-xl font-bold text-[var(--text-primary)] mb-4">لقطات الشاشة</h2>
+                  <h2 className="text-xl font-bold text-[var(--text-primary)] mb-4">Screenshots</h2>
                   
                   <div className="space-y-4">
                     <div className="aspect-video rounded-xl overflow-hidden bg-gray-100 dark:bg-gray-800">
