@@ -14,16 +14,16 @@ DB_NAME = os.environ.get('DB_NAME', 'test_database')
 
 # Default Android App Categories
 DEFAULT_APP_CATEGORIES = [
-    {"name": "ألعاب", "slug": "games", "icon": "🎮"},
-    {"name": "وسائل التواصل", "slug": "social", "icon": "💬"},
-    {"name": "أدوات", "slug": "tools", "icon": "🔧"},
-    {"name": "ترفيه", "slug": "entertainment", "icon": "🎬"},
-    {"name": "تعليم", "slug": "education", "icon": "📚"},
-    {"name": "تصوير", "slug": "photography", "icon": "📷"},
-    {"name": "إنتاجية", "slug": "productivity", "icon": "📊"},
-    {"name": "موسيقى", "slug": "music", "icon": "🎵"},
-    {"name": "صحة", "slug": "health", "icon": "💪"},
-    {"name": "تسوق", "slug": "shopping", "icon": "🛒"},
+    {"name": "Games", "slug": "games", "icon": "🎮"},
+    {"name": "Social", "slug": "social", "icon": "💬"},
+    {"name": "Tools", "slug": "tools", "icon": "🔧"},
+    {"name": "Entertainment", "slug": "entertainment", "icon": "🎬"},
+    {"name": "Education", "slug": "education", "icon": "📚"},
+    {"name": "Photography", "slug": "photography", "icon": "📷"},
+    {"name": "Productivity", "slug": "productivity", "icon": "📊"},
+    {"name": "Music", "slug": "music", "icon": "🎵"},
+    {"name": "Health & Fitness", "slug": "health", "icon": "💪"},
+    {"name": "Shopping", "slug": "shopping", "icon": "🛒"},
 ]
 
 async def init_app_categories():
