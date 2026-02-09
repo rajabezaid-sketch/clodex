@@ -192,7 +192,7 @@ export default function HomePage() {
               transition={{ delay: 0.2 }}
             >
               <Sparkles className="w-4 h-4 animate-pulse" />
-              #1 Trusted Software Download Site
+              #1 Trusted Software & Apps Download Site
               <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
             </motion.div>
 
