@@ -17,6 +17,8 @@ import ContactPage from "./pages/ContactPage";
 import AdminLoginPage from "./pages/AdminLoginPage";
 import AdminDashboard from "./pages/AdminDashboard";
 import PageTracker from "./components/PageTracker";
+import AppsPage from "./pages/AppsPage";
+import AppDetailPage from "./pages/AppDetailPage";
 
 function App() {
   return (
@@ -35,6 +37,11 @@ function App() {
               <Route path="/category/:slug" element={<SoftwareListPage />} />
               <Route path="/top-downloads" element={<SoftwareListPage />} />
               <Route path="/request" element={<RequestPage />} />
+              
+              {/* Android Apps Routes */}
+              <Route path="/apps" element={<AppsPage />} />
+              <Route path="/apps/:slug" element={<AppDetailPage />} />
+              <Route path="/apps/category/:slug" element={<AppsPage />} />
               
               {/* Information Pages */}
               <Route path="/about" element={<AboutPage />} />
