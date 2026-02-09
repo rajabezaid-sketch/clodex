@@ -34,6 +34,7 @@ const iconMap = {
 export default function HomePage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [categories, setCategories] = useState([]);
+  const [appCategories, setAppCategories] = useState([]);
   const [featuredSoftware, setFeaturedSoftware] = useState([]);
   const [latestSoftware, setLatestSoftware] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -48,12 +49,14 @@ export default function HomePage() {
       setLoading(true);
       
       // Fetch all data in parallel
-      const [categoriesData, allSoftware] = await Promise.all([
+      const [categoriesData, appCategoriesData, allSoftware] = await Promise.all([
         publicAPI.getCategories(),
+        publicAPI.getAppCategories(),
         publicAPI.getSoftware()
       ]);
       
       setCategories(categoriesData);
+      setAppCategories(appCategoriesData);
       
       // Filter featured and latest
       const featured = allSoftware.filter(s => s.featured).slice(0, 4);
