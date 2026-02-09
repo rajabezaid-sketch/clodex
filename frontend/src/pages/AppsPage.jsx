@@ -260,7 +260,7 @@ function AppCard({ app }) {
           )}
           {app.featured && (
             <Badge className="absolute top-2 left-2 bg-gradient-to-r from-green-500 to-blue-500">
-              مميز
+              Featured
             </Badge>
           )}
         </div>
