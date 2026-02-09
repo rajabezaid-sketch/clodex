@@ -117,7 +117,7 @@ export default function AppsPage() {
                 <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[var(--text-secondary)]" />
                 <Input
                   type="text"
-                  placeholder="ابحث عن التطبيقات..."
+                  placeholder="Search for apps..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="pr-10"
@@ -132,7 +132,7 @@ export default function AppsPage() {
                   </button>
                 )}
               </div>
-              <Button type="submit">بحث</Button>
+              <Button type="submit">Search</Button>
             </form>
 
             {/* Categories Filter */}
