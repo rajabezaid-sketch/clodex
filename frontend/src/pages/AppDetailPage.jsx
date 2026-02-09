@@ -191,9 +191,9 @@ export default function AppDetailPage() {
         <div className="section-container">
           {/* Breadcrumb */}
           <nav className="flex items-center gap-2 text-sm mb-6 text-[var(--text-secondary)]">
-            <Link to="/" className="hover:text-primary transition-colors">الرئيسية</Link>
+            <Link to="/" className="hover:text-primary transition-colors">Home</Link>
             <ChevronRight className="w-4 h-4" />
-            <Link to="/apps" className="hover:text-primary transition-colors">التطبيقات</Link>
+            <Link to="/apps" className="hover:text-primary transition-colors">Apps</Link>
             <ChevronRight className="w-4 h-4" />
             <span className="text-[var(--text-primary)]">{app.name}</span>
           </nav>
