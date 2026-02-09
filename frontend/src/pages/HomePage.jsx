@@ -50,10 +50,10 @@ export default function HomePage() {
       
       // Fetch all data in parallel
       const [categoriesData, appCategoriesData, allSoftware, allApps] = await Promise.all([
-        publicAPI.getCategories(),
-        publicAPI.getAppCategories(),
-        publicAPI.getSoftware(),
-        publicAPI.getApps()
+        publicAPI.getCategories().catch(() => []),
+        publicAPI.getAppCategories().catch(() => []),
+        publicAPI.getSoftware().catch(() => []),
+        publicAPI.getApps().catch(() => [])
       ]);
       
       setCategories(categoriesData);
