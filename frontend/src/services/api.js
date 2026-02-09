@@ -67,6 +67,12 @@ export const publicAPI = {
     return data;
   },
   
+  // Apps
+  getApps: async (params = {}) => {
+    const { data } = await apiClient.get('/apks', { params });
+    return data;
+  },
+  
   // Comments
   getComments: async (softwareId) => {
     const { data } = await apiClient.get(`/comments/${softwareId}`);
