@@ -306,103 +306,123 @@ export default function HomePage() {
             </div>
           ) : (
             <div className="space-y-12">
-              {/* Group categories by type */}
-              {[
-                {
-                  title: 'Entertainment',
-                  emoji: '🎬',
-                  color: 'from-purple-500 to-pink-500',
-                  categories: appCategories.filter(c => 
-                    ['games', 'entertainment', 'music'].includes(c.slug)
-                  )
-                },
-                {
-                  title: 'Productivity',
-                  emoji: '📊',
-                  color: 'from-blue-500 to-cyan-500',
-                  categories: appCategories.filter(c => 
-                    ['productivity', 'tools', 'education'].includes(c.slug)
-                  )
-                },
-                {
-                  title: 'Lifestyle',
-                  emoji: '💎',
-                  color: 'from-green-500 to-emerald-500',
-                  categories: appCategories.filter(c => 
-                    ['social', 'photography', 'health', 'shopping'].includes(c.slug)
-                  )
-                }
-              ].filter(group => group.categories.length > 0).map((group, groupIndex) => (
-                <div key={groupIndex}>
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className={`p-2 rounded-xl bg-gradient-to-br ${group.color} bg-opacity-10`}>
-                      <span className="text-2xl">{group.emoji}</span>
+              {/* Display all app categories with their apps */}
+              {appCategories.map((category, categoryIndex) => {
+                const categoryApps = appsByCategory[category.slug] || [];
+                
+                // Skip if no apps in this category
+                if (categoryApps.length === 0) return null;
+                
+                return (
+                  <div key={category.id}>
+                    <div className="flex items-center justify-between mb-6">
+                      <div className="flex items-center gap-3">
+                        <div className="p-2 rounded-xl bg-gradient-to-br from-green-500/10 to-blue-500/10">
+                          <span className="text-2xl">{category.icon}</span>
+                        </div>
+                        <div>
+                          <h2 className="text-2xl font-bold text-[var(--text-primary)]">{category.name}</h2>
+                          <p className="text-sm text-[var(--text-secondary)]">{categoryApps.length} apps</p>
+                        </div>
+                      </div>
+                      <Link 
+                        to={`/apps/category/${category.slug}`}
+                        className="text-green-500 hover:underline flex items-center gap-1 text-sm font-medium"
+                      >
+                        View All
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
                     </div>
-                    <h2 className="text-2xl font-bold text-[var(--text-primary)]">{group.title}</h2>
-                    <ChevronRight className="w-5 h-5 text-[var(--text-secondary)]" />
-                  </div>
 
-                  {/* Horizontal Scrollable Categories */}
-                  <div className="relative">
-                    <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide snap-x snap-mandatory">
-                      {group.categories.map((category, index) => (
+                    {/* Horizontal Scrollable Apps */}
+                    <div className="relative">
+                      <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide snap-x snap-mandatory">
+                        {categoryApps.map((app, index) => (
+                          <motion.div
+                            key={app.id}
+                            initial={{ opacity: 0, x: 20 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: index * 0.05 }}
+                            className="flex-shrink-0 snap-start"
+                          >
+                            <Link to={`/apps/${app.slug}`}>
+                              <div className="w-40 rounded-2xl bg-[var(--background)] border-2 border-transparent hover:border-green-500/50 transition-all duration-300 hover:shadow-lg hover:-translate-y-1 overflow-hidden group">
+                                {/* App Image/Icon */}
+                                <div className="relative aspect-square bg-gradient-to-br from-green-500/10 to-blue-500/10">
+                                  {app.image ? (
+                                    <img 
+                                      src={app.image} 
+                                      alt={app.name}
+                                      className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                                    />
+                                  ) : (
+                                    <div className="w-full h-full flex items-center justify-center">
+                                      <Download className="w-12 h-12 text-green-500 opacity-30" />
+                                    </div>
+                                  )}
+                                  {app.featured && (
+                                    <div className="absolute top-2 left-2">
+                                      <span className="px-2 py-0.5 text-xs font-medium rounded-md bg-green-500/80 text-white">
+                                        Featured
+                                      </span>
+                                    </div>
+                                  )}
+                                </div>
+
+                                {/* App Info */}
+                                <div className="p-3">
+                                  <h3 className="text-sm font-bold text-[var(--text-primary)] mb-1 line-clamp-2 group-hover:text-green-500 transition-colors">
+                                    {app.name}
+                                  </h3>
+                                  
+                                  {app.developer && (
+                                    <p className="text-xs text-[var(--text-secondary)] mb-2 line-clamp-1">
+                                      {app.developer}
+                                    </p>
+                                  )}
+
+                                  <div className="flex items-center justify-between text-xs">
+                                    <div className="flex items-center gap-1">
+                                      <Star className="w-3 h-3 text-yellow-500 fill-yellow-500" />
+                                      <span className="text-[var(--text-primary)] font-medium">
+                                        {app.average_rating > 0 ? app.average_rating.toFixed(1) : 'N/A'}
+                                      </span>
+                                    </div>
+                                    <div className="flex items-center gap-1 text-[var(--text-secondary)]">
+                                      <Download className="w-3 h-3" />
+                                      <span>{formatDownloads(app.downloads)}</span>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </Link>
+                          </motion.div>
+                        ))}
+
+                        {/* View All Card */}
                         <motion.div
-                          key={category.id}
                           initial={{ opacity: 0, x: 20 }}
                           animate={{ opacity: 1, x: 0 }}
-                          transition={{ delay: index * 0.1 }}
+                          transition={{ delay: categoryApps.length * 0.05 }}
                           className="flex-shrink-0 snap-start"
                         >
-                          <Link
-                            to={`/apps/category/${category.slug}`}
-                            className="block group"
-                          >
-                            <div className={`w-32 p-4 rounded-2xl bg-[var(--background)] border-2 border-transparent hover:border-green-500/50 transition-all duration-300 hover:shadow-lg hover:-translate-y-1`}>
-                              {/* Icon */}
-                              <div className="w-16 h-16 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-green-500/10 to-blue-500/10 flex items-center justify-center group-hover:scale-110 transition-transform">
-                                <span className="text-3xl">{category.icon}</span>
-                              </div>
-
-                              {/* Name */}
-                              <h3 className="text-sm font-bold text-[var(--text-primary)] text-center mb-1 line-clamp-2 group-hover:text-green-500 transition-colors">
-                                {category.name}
+                          <Link to={`/apps/category/${category.slug}`}>
+                            <div className="w-40 h-full rounded-2xl bg-gradient-to-br from-green-500/10 to-blue-500/10 border-2 border-green-500/30 hover:border-green-500/50 transition-all duration-300 hover:shadow-lg hover:-translate-y-1 flex flex-col items-center justify-center min-h-[240px] group">
+                              <ArrowRight className="w-8 h-8 text-green-500 mb-2 group-hover:translate-x-1 transition-transform" />
+                              <h3 className="text-sm font-bold text-green-500 text-center px-4">
+                                View All<br />{category.name}
                               </h3>
-
-                              {/* Count */}
-                              <p className="text-xs text-[var(--text-secondary)] text-center">
-                                {category.count || 0} apps
-                              </p>
                             </div>
                           </Link>
                         </motion.div>
-                      ))}
+                      </div>
 
-                      {/* View All Card */}
-                      <motion.div
-                        initial={{ opacity: 0, x: 20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: group.categories.length * 0.1 }}
-                        className="flex-shrink-0 snap-start"
-                      >
-                        <Link
-                          to="/apps"
-                          className="block group"
-                        >
-                          <div className="w-32 h-full p-4 rounded-2xl bg-gradient-to-br from-green-500/10 to-blue-500/10 border-2 border-green-500/30 hover:border-green-500/50 transition-all duration-300 hover:shadow-lg hover:-translate-y-1 flex flex-col items-center justify-center min-h-[140px]">
-                            <ArrowRight className="w-8 h-8 text-green-500 mb-2 group-hover:translate-x-1 transition-transform" />
-                            <h3 className="text-sm font-bold text-green-500 text-center">
-                              View All
-                            </h3>
-                          </div>
-                        </Link>
-                      </motion.div>
+                      {/* Scroll Indicator */}
+                      <div className="absolute right-0 top-0 bottom-4 w-12 bg-gradient-to-l from-[var(--surface)] to-transparent pointer-events-none" />
                     </div>
-
-                    {/* Scroll Indicator */}
-                    <div className="absolute right-0 top-0 bottom-4 w-12 bg-gradient-to-l from-[var(--surface)] to-transparent pointer-events-none" />
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>
