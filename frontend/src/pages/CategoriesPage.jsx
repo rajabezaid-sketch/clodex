@@ -220,7 +220,7 @@ export default function CategoriesPage() {
                     Looking for something specific?
                   </h2>
                   <p className="text-[var(--text-secondary)] mb-6">
-                    Browse our complete software library or search for specific programs.
+                    Browse our complete library of software and apps
                   </p>
                   <div className="flex flex-wrap justify-center gap-4">
                     <Link 
@@ -228,13 +228,14 @@ export default function CategoriesPage() {
                       className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[var(--primary)] text-white font-medium hover:bg-[var(--primary)]/90 transition-colors"
                     >
                       <Download className="w-5 h-5" />
-                      Browse All Software
+                      Browse Software
                     </Link>
                     <Link 
-                      to="/request" 
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[var(--surface)] border border-[var(--border-color)] text-[var(--text-primary)] font-medium hover:border-[var(--primary)]/50 transition-colors"
+                      to="/apps" 
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-green-500 text-white font-medium hover:bg-green-600 transition-colors"
                     >
-                      Request Software
+                      <Smartphone className="w-5 h-5" />
+                      Browse Apps
                     </Link>
                   </div>
                 </div>
