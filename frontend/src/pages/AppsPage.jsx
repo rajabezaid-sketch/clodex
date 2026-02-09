@@ -100,13 +100,13 @@ export default function AppsPage() {
             <div className="flex items-center gap-3 mb-2">
               <Smartphone className="w-8 h-8 text-green-500" />
               <h1 className="text-3xl font-bold text-[var(--text-primary)]">
-                {currentCategory ? currentCategory.name : 'تطبيقات أندرويد'}
+                {currentCategory ? currentCategory.name : 'Android Apps'}
               </h1>
             </div>
             <p className="text-[var(--text-secondary)]">
               {currentCategory 
-                ? `تصفح تطبيقات ${currentCategory.name}` 
-                : 'تصفح مكتبتنا الكاملة من تطبيقات Android'}
+                ? `Browse ${currentCategory.name} apps` 
+                : 'Browse our complete library of Android applications'}
             </p>
           </div>
 
