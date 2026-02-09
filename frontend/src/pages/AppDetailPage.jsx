@@ -371,11 +371,11 @@ export default function AppDetailPage() {
 
               {/* Rating Section */}
               <div className="card">
-                <h2 className="text-xl font-bold text-[var(--text-primary)] mb-4">قيم هذا التطبيق</h2>
+                <h2 className="text-xl font-bold text-[var(--text-primary)] mb-4">Rate this App</h2>
                 
                 {!hasRated ? (
                   <div className="text-center py-6">
-                    <p className="text-[var(--text-secondary)] mb-4">ما تقييمك لهذا التطبيق؟</p>
+                    <p className="text-[var(--text-secondary)] mb-4">How would you rate this app?</p>
                     <div className="flex justify-center gap-2 mb-4">
                       {[1, 2, 3, 4, 5].map((rating) => (
                         <button
@@ -398,8 +398,8 @@ export default function AppDetailPage() {
                 ) : (
                   <div className="text-center py-6">
                     <CheckCircle className="w-12 h-12 text-green-500 mx-auto mb-2" />
-                    <p className="text-[var(--text-primary)] font-medium">شكراً لتقييمك!</p>
-                    <p className="text-[var(--text-secondary)] text-sm">تقييمك: {userRating} نجوم</p>
+                    <p className="text-[var(--text-primary)] font-medium">Thank you for rating!</p>
+                    <p className="text-[var(--text-secondary)] text-sm">Your rating: {userRating} stars</p>
                   </div>
                 )}
               </div>
@@ -408,19 +408,19 @@ export default function AppDetailPage() {
               <div className="card">
                 <h2 className="text-xl font-bold text-[var(--text-primary)] mb-4">
                   <MessageCircle className="w-6 h-6 inline ml-2" />
-                  التعليقات ({comments.length})
+                  Comments ({comments.length})
                 </h2>
 
                 {/* Add Comment Form */}
                 <form onSubmit={handleSubmitComment} className="mb-8 p-4 rounded-lg bg-[var(--card-secondary)]">
                   <Input
-                    placeholder="اسمك"
+                    placeholder="Your name"
                     value={newComment.name}
                     onChange={(e) => setNewComment({ ...newComment, name: e.target.value })}
                     className="mb-3"
                   />
                   <Textarea
-                    placeholder="اكتب تعليقك هنا..."
+                    placeholder="Write your comment here..."
                     value={newComment.content}
                     onChange={(e) => setNewComment({ ...newComment, content: e.target.value })}
                     rows={4}
@@ -430,12 +430,12 @@ export default function AppDetailPage() {
                     {submitting ? (
                       <>
                         <Loader2 className="w-4 h-4 ml-2 animate-spin" />
-                        جاري الإرسال...
+                        Submitting...
                       </>
                     ) : (
                       <>
                         <Send className="w-4 h-4 ml-2" />
-                        إرسال التعليق
+                        Submit Comment
                       </>
                     )}
                   </Button>
@@ -445,7 +445,7 @@ export default function AppDetailPage() {
                 <div className="space-y-4">
                   {comments.length === 0 ? (
                     <p className="text-center text-[var(--text-secondary)] py-8">
-                      لا توجد تعليقات بعد. كن أول من يعلق!
+                      No comments yet. Be the first to comment!
                     </p>
                   ) : (
                     comments.map((comment) => (
@@ -456,7 +456,7 @@ export default function AppDetailPage() {
                           <span className="text-sm text-[var(--text-secondary)]">•</span>
                           <Clock className="w-4 h-4 text-[var(--text-secondary)]" />
                           <span className="text-sm text-[var(--text-secondary)]">
-                            {new Date(comment.created_at).toLocaleDateString('ar-EG')}
+                            {new Date(comment.created_at).toLocaleDateString('en-US')}
                           </span>
                         </div>
                         <p className="text-[var(--text-secondary)]">{comment.content}</p>
