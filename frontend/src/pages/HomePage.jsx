@@ -49,10 +49,11 @@ export default function HomePage() {
       setLoading(true);
       
       // Fetch all data in parallel
-      const [categoriesData, appCategoriesData, allSoftware] = await Promise.all([
+      const [categoriesData, appCategoriesData, allSoftware, allApps] = await Promise.all([
         publicAPI.getCategories(),
         publicAPI.getAppCategories(),
-        publicAPI.getSoftware()
+        publicAPI.getSoftware(),
+        publicAPI.getApps()
       ]);
       
       setCategories(categoriesData);
@@ -65,12 +66,14 @@ export default function HomePage() {
       setFeaturedSoftware(featured);
       setLatestSoftware(latest);
       
-      // Calculate stats
-      const totalDownloads = allSoftware.reduce((acc, s) => acc + (s.downloads || 0), 0);
+      // Calculate combined stats (Software + Apps)
+      const softwareDownloads = allSoftware.reduce((acc, s) => acc + (s.downloads || 0), 0);
+      const appsDownloads = allApps.reduce((acc, a) => acc + (a.downloads || 0), 0);
+      
       setStats({
-        software: allSoftware.length,
-        downloads: totalDownloads,
-        categories: categoriesData.length
+        software: allSoftware.length + allApps.length, // Total: software + apps
+        downloads: softwareDownloads + appsDownloads,  // Total: all downloads
+        categories: categoriesData.length + appCategoriesData.length // Total: all categories
       });
       
     } catch (error) {
